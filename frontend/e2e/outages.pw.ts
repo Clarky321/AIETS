@@ -1,4 +1,4 @@
-import type { APIRequestContext, Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
@@ -56,15 +56,20 @@ async function retry(page: Page) {
   await page.getByRole("button", { name: "Проверить снова" }).click();
 }
 
-async function verifyRecovery(request: APIRequestContext, page: Page) {
+async function verifyRecovery(page: Page) {
+  const button = page.getByRole("button", { name: "Проверить снова" });
+  const result = page.getByRole("status").getByRole("heading");
+  // The proxy can recover at different times on distinct connections.
   await expect
-    .poll(async () => (await request.get(readiness, { timeout: 2_000 })).status(), {
-      timeout: 15_000,
-      intervals: [250, 500, 1000],
-    })
-    .toBe(200);
-  await retry(page);
-  await expect(page.getByRole("heading", { name: "Сервис готов к работе" })).toBeVisible();
+    .poll(
+      async () => {
+        await button.click({ timeout: 7_000 });
+        await expect(button).toBeEnabled({ timeout: 7_000 });
+        return result.textContent();
+      },
+      { timeout: 20_000, intervals: [250, 500, 1000] },
+    )
+    .toBe("Сервис готов к работе");
 }
 
 test("real PostgreSQL outage shows 503, preserves liveness and recovers", async ({
@@ -87,14 +92,10 @@ test("real PostgreSQL outage shows 503, preserves liveness and recovers", async 
   } finally {
     compose("start", "db");
   }
-  await verifyRecovery(request, page);
+  await verifyRecovery(page);
 });
 
-test("real backend outage shows a request error and recovers", async ({
-  page,
-  request,
-  baseURL,
-}) => {
+test("real backend outage shows a request error and recovers", async ({ page, baseURL }) => {
   const compose = isolatedFixture(baseURL, "backend");
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Сервис готов к работе" })).toBeVisible();
@@ -107,5 +108,5 @@ test("real backend outage shows a request error and recovers", async ({
   } finally {
     compose("start", "backend");
   }
-  await verifyRecovery(request, page);
+  await verifyRecovery(page);
 });

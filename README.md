@@ -113,7 +113,7 @@ python scripts/project.py stop
 
 Команды запуска используют `.env` в корне. Можно передать `--env-file` и `--project`. `status` выводит исходный SHA и метки запущенных образов. Метка `unknown` означает, что образ собран без метаданных исходников. `--build` явно пересобирает образы, `stop` и `restart` сохраняют PostgreSQL. `smoke --url http://127.0.0.1:8080` проверяет уже работающий экземпляр запросами чтения.
 
-Windows-обёртки в [tools/windows](tools/windows/) можно запускать двойным щелчком, из CMD, PowerShell и терминала VS Code. Они принимают те же аргументы, возвращают код Python и завершаются без паузы. В терминале используйте `tools\\windows\\03-status.bat --help` для примера справки. Для нативного Python 3.13 в Windows также подходит `py -3.13 scripts/project.py`.
+Windows-обёртки в [tools/windows](tools/windows/) можно запускать двойным щелчком, из CMD, PowerShell и терминала VS Code. Они принимают те же аргументы, возвращают код Python и завершаются без паузы. В терминале используйте `tools\windows\03-status.bat --help` для примера справки. Для нативного Python 3.13 в Windows также подходит `py -3.13 scripts/project.py`.
 
 Полная проверка — `python scripts/project.py verify --full`. Она создаёт отдельный Compose-проект, PostgreSQL и том. Отдельные группы доступны через `test --group`, включая `e2e`; совместное использование с рабочим стеком описано в [TESTING.md](docs/TESTING.md).
 

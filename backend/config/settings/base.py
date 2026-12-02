@@ -9,6 +9,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "apps.accounts.apps.AccountsConfig",
+    "apps.organizations",
+    "apps.audit",
+    "apps.people",
 ]
 
 MIDDLEWARE = [
@@ -41,6 +44,7 @@ USE_TZ = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_HTTPONLY = True
 
 DATABASES = {
     "default": {

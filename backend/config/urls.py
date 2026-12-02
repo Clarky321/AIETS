@@ -1,5 +1,5 @@
 from django.http import HttpRequest, JsonResponse
-from django.urls import path, re_path
+from django.urls import include, path, re_path
 from django.views.decorators.csrf import csrf_exempt
 from drf_spectacular.views import SpectacularJSONAPIView
 from rest_framework.permissions import AllowAny
@@ -13,6 +13,9 @@ def api_not_found(request: HttpRequest) -> JsonResponse:
 
 
 urlpatterns = [
+    path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.organizations.urls")),
+    path("api/v1/organizations/<uuid:org_id>/", include("apps.people.urls")),
     path("api/v1/health/live", health.live),
     path("api/v1/health/ready", health.ready),
     path(

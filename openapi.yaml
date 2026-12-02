@@ -3,6 +3,70 @@ info:
   title: IT Asset Manager API
   version: 1.0.0
 paths:
+  /api/v1/auth/csrf:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CSRFToken'
+          description: ''
+  /api/v1/auth/login:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
+  /api/v1/auth/logout:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/me:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionUser'
+          description: ''
   /api/v1/health/live:
     get:
       operationId: healthLive
@@ -37,8 +101,810 @@ paths:
               schema:
                 $ref: '#/components/schemas/UnavailableHealth'
           description: ''
+  /api/v1/organizations:
+    get:
+      operationId: organizations_list
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationAccess'
+          description: ''
+  /api/v1/organizations/{org_id}:
+    get:
+      operationId: organizations_retrieve
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationAccess'
+          description: ''
+  /api/v1/organizations/{org_id}/audit-events:
+    get:
+      operationId: organizations_audit_events_retrieve
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEventPage'
+          description: ''
+  /api/v1/organizations/{org_id}/departments:
+    get:
+      operationId: organizations_departments_list
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - inactive
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `inactive` - inactive
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentPage'
+          description: ''
+    post:
+      operationId: organizations_departments_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewDepartment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewDepartment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewDepartment'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/departments/{department_id}:
+    get:
+      operationId: organizations_departments_retrieve
+      parameters:
+      - in: path
+        name: department_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentOutput'
+          description: ''
+    patch:
+      operationId: organizations_departments_partial_update
+      parameters:
+      - in: path
+        name: department_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEditDepartment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEditDepartment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEditDepartment'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/departments/{department_id}/archive:
+    post:
+      operationId: organizations_departments_archive_create
+      parameters:
+      - in: path
+        name: department_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/employees:
+    get:
+      operationId: organizations_employees_list
+      parameters:
+      - in: query
+        name: department
+        schema:
+          type: string
+          format: uuid
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - inactive
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `inactive` - inactive
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeePage'
+          description: ''
+    post:
+      operationId: organizations_employees_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewEmployee'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/employees/{employee_id}:
+    get:
+      operationId: organizations_employees_retrieve
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOutput'
+          description: ''
+    patch:
+      operationId: organizations_employees_partial_update
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEditEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEditEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEditEmployee'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/memberships:
+    get:
+      operationId: organizations_memberships_list
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipPage'
+          description: ''
+    post:
+      operationId: organizations_memberships_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewMembership'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewMembership'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewMembership'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/memberships/{membership_id}:
+    get:
+      operationId: organizations_memberships_retrieve
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipOutput'
+          description: ''
+    patch:
+      operationId: organizations_memberships_partial_update
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEditMembership'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEditMembership'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEditMembership'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipOutput'
+          description: ''
+  /api/v1/platform/organizations:
+    get:
+      operationId: platform_organizations_list
+      tags:
+      - platform
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrganizationOutput'
+          description: ''
+    post:
+      operationId: platform_organizations_create
+      tags:
+      - platform
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewOrganization'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewOrganization'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewOrganization'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationOutput'
+          description: ''
+  /api/v1/platform/organizations/{org_id}/archive:
+    post:
+      operationId: platform_organizations_archive_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - platform
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationOutput'
+          description: ''
 components:
   schemas:
+    ActionEnum:
+      enum:
+      - login.succeeded
+      - login.failed
+      - logout
+      - organization.created
+      - organization.archived
+      - membership.created
+      - membership.changed
+      - department.created
+      - department.changed
+      - department.archived
+      - employee.created
+      - employee.changed
+      type: string
+      description: |-
+        * `login.succeeded` - Login succeeded
+        * `login.failed` - Login failed
+        * `logout` - Logout
+        * `organization.created` - Organization created
+        * `organization.archived` - Organization archived
+        * `membership.created` - Membership created
+        * `membership.changed` - Membership changed
+        * `department.created` - Department created
+        * `department.changed` - Department changed
+        * `department.archived` - Department archived
+        * `employee.created` - Employee created
+        * `employee.changed` - Employee changed
+    AuditEventOutput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        actor:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+        target_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        request_id:
+          type: string
+          format: uuid
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+        metadata: {}
+      required:
+      - action
+      - id
+      - occurred_at
+      - request_id
+    AuditEventPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEventOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    CSRFToken:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    DepartmentOutput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 180
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          readOnly: true
+      required:
+      - archived_at
+      - code
+      - id
+      - name
+    DepartmentPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DepartmentOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    EmployeeOutput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_code:
+          type:
+          - string
+          - 'null'
+          maxLength: 40
+        display_name:
+          type: string
+          maxLength: 180
+        department:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        department_name:
+          type:
+          - string
+          - 'null'
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        work_contact:
+          type: string
+          maxLength: 120
+        is_active:
+          type: boolean
+      required:
+      - department_name
+      - display_name
+      - id
+    EmployeePage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
     LiveHealth:
       type: object
       properties:
@@ -51,6 +917,251 @@ components:
       - live
       type: string
       description: '* `live` - live'
+    LoginInput:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 4096
+      required:
+      - password
+      - username
+    MembershipOutput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        username:
+          type: string
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        is_active:
+          type: boolean
+      required:
+      - id
+      - role
+      - user
+      - username
+    MembershipPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MembershipOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    NewDepartment:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 180
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+      required:
+      - code
+      - name
+    NewEmployee:
+      type: object
+      properties:
+        display_name:
+          type: string
+          maxLength: 180
+        employee_code:
+          type:
+          - string
+          - 'null'
+          maxLength: 40
+        department:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        work_contact:
+          type: string
+          maxLength: 120
+      required:
+      - display_name
+    NewMembership:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 150
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+      - role
+      - username
+    NewOrganization:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        name:
+          type: string
+          maxLength: 180
+        timezone:
+          type: string
+          maxLength: 64
+        initial_admin_username:
+          type: string
+          maxLength: 150
+      required:
+      - initial_admin_username
+      - name
+      - slug
+      - timezone
+    OrganizationAccess:
+      type: object
+      properties:
+        organization:
+          $ref: '#/components/schemas/OrganizationOutput'
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PermissionsEnum'
+      required:
+      - organization
+      - permissions
+      - role
+    OrganizationOutput:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 180
+        timezone:
+          type: string
+          maxLength: 64
+        is_active:
+          type: boolean
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          readOnly: true
+      required:
+      - archived_at
+      - id
+      - name
+      - slug
+    PatchedEditDepartment:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 180
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+    PatchedEditEmployee:
+      type: object
+      properties:
+        display_name:
+          type: string
+          maxLength: 180
+        employee_code:
+          type:
+          - string
+          - 'null'
+          maxLength: 40
+        department:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        work_contact:
+          type: string
+          maxLength: 120
+        is_active:
+          type: boolean
+    PatchedEditMembership:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        is_active:
+          type: boolean
+    PermissionsEnum:
+      enum:
+      - organization.read
+      - people.read
+      - people.write
+      - membership.manage
+      - audit.read
+      type: string
+      description: |-
+        * `organization.read` - organization.read
+        * `people.read` - people.read
+        * `people.write` - people.write
+        * `membership.manage` - membership.manage
+        * `audit.read` - audit.read
     ReadyHealth:
       type: object
       properties:
@@ -63,6 +1174,32 @@ components:
       - ready
       type: string
       description: '* `ready` - ready'
+    RoleEnum:
+      enum:
+      - org_admin
+      - operator
+      - auditor
+      - viewer
+      type: string
+      description: |-
+        * `org_admin` - org_admin
+        * `operator` - operator
+        * `auditor` - auditor
+        * `viewer` - viewer
+    SessionUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        is_platform_admin:
+          type: boolean
+      required:
+      - id
+      - is_platform_admin
+      - username
     UnavailableHealth:
       type: object
       properties:
@@ -75,3 +1212,8 @@ components:
       - unavailable
       type: string
       description: '* `unavailable` - unavailable'
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

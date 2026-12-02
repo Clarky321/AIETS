@@ -4,6 +4,70 @@
  */
 
 export interface paths {
+    "/api/v1/auth/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["auth_csrf_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_login_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["auth_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health/live": {
         parameters: {
             query?: never;
@@ -36,10 +100,281 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/audit-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_audit_events_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_departments_list"];
+        put?: never;
+        post: operations["organizations_departments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/departments/{department_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_departments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_departments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/departments/{department_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_departments_archive_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_employees_list"];
+        put?: never;
+        post: operations["organizations_employees_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/employees/{employee_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_employees_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_employees_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/memberships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_memberships_list"];
+        put?: never;
+        post: operations["organizations_memberships_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/memberships/{membership_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_memberships_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_memberships_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/platform/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["platform_organizations_list"];
+        put?: never;
+        post: operations["platform_organizations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/organizations/{org_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["platform_organizations_archive_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `login.succeeded` - Login succeeded
+         *     * `login.failed` - Login failed
+         *     * `logout` - Logout
+         *     * `organization.created` - Organization created
+         *     * `organization.archived` - Organization archived
+         *     * `membership.created` - Membership created
+         *     * `membership.changed` - Membership changed
+         *     * `department.created` - Department created
+         *     * `department.changed` - Department changed
+         *     * `department.archived` - Department archived
+         *     * `employee.created` - Employee created
+         *     * `employee.changed` - Employee changed
+         * @enum {string}
+         */
+        ActionEnum: "login.succeeded" | "login.failed" | "logout" | "organization.created" | "organization.archived" | "membership.created" | "membership.changed" | "department.created" | "department.changed" | "department.archived" | "employee.created" | "employee.changed";
+        AuditEventOutput: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            actor?: string | null;
+            action: components["schemas"]["ActionEnum"];
+            /** Format: uuid */
+            target_id?: string | null;
+            /** Format: uuid */
+            readonly request_id: string;
+            /** Format: date-time */
+            readonly occurred_at: string;
+            metadata?: unknown;
+        };
+        AuditEventPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["AuditEventOutput"][];
+        };
+        CSRFToken: {
+            csrf_token: string;
+        };
+        DepartmentOutput: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            name: string;
+            /** Format: uuid */
+            parent?: string | null;
+            /** Format: date-time */
+            readonly archived_at: string | null;
+        };
+        DepartmentPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["DepartmentOutput"][];
+        };
+        EmployeeOutput: {
+            /** Format: uuid */
+            readonly id: string;
+            employee_code?: string | null;
+            display_name: string;
+            /** Format: uuid */
+            department?: string | null;
+            department_name: string | null;
+            email?: string;
+            work_contact?: string;
+            is_active?: boolean;
+        };
+        EmployeePage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["EmployeeOutput"][];
+        };
         LiveHealth: {
             status: components["schemas"]["LiveHealthStatusEnum"];
         };
@@ -48,6 +383,94 @@ export interface components {
          * @enum {string}
          */
         LiveHealthStatusEnum: "live";
+        LoginInput: {
+            username: string;
+            password: string;
+        };
+        MembershipOutput: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            user: string;
+            username: string;
+            readonly role: components["schemas"]["RoleEnum"];
+            is_active?: boolean;
+        };
+        MembershipPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["MembershipOutput"][];
+        };
+        NewDepartment: {
+            code: string;
+            name: string;
+            /** Format: uuid */
+            parent?: string | null;
+        };
+        NewEmployee: {
+            display_name: string;
+            employee_code?: string | null;
+            /** Format: uuid */
+            department?: string | null;
+            email?: string;
+            work_contact?: string;
+        };
+        NewMembership: {
+            username: string;
+            role: components["schemas"]["RoleEnum"];
+        };
+        NewOrganization: {
+            slug: string;
+            name: string;
+            timezone: string;
+            initial_admin_username: string;
+        };
+        OrganizationAccess: {
+            organization: components["schemas"]["OrganizationOutput"];
+            role: components["schemas"]["RoleEnum"];
+            permissions: components["schemas"]["PermissionsEnum"][];
+        };
+        OrganizationOutput: {
+            /** Format: uuid */
+            readonly id: string;
+            slug: string;
+            name: string;
+            timezone?: string;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly archived_at: string | null;
+        };
+        PatchedEditDepartment: {
+            code?: string;
+            name?: string;
+            /** Format: uuid */
+            parent?: string | null;
+        };
+        PatchedEditEmployee: {
+            display_name?: string;
+            employee_code?: string | null;
+            /** Format: uuid */
+            department?: string | null;
+            email?: string;
+            work_contact?: string;
+            is_active?: boolean;
+        };
+        PatchedEditMembership: {
+            role?: components["schemas"]["RoleEnum"];
+            is_active?: boolean;
+        };
+        /**
+         * @description * `organization.read` - organization.read
+         *     * `people.read` - people.read
+         *     * `people.write` - people.write
+         *     * `membership.manage` - membership.manage
+         *     * `audit.read` - audit.read
+         * @enum {string}
+         */
+        PermissionsEnum: "organization.read" | "people.read" | "people.write" | "membership.manage" | "audit.read";
         ReadyHealth: {
             status: components["schemas"]["ReadyHealthStatusEnum"];
         };
@@ -56,6 +479,20 @@ export interface components {
          * @enum {string}
          */
         ReadyHealthStatusEnum: "ready";
+        /**
+         * @description * `org_admin` - org_admin
+         *     * `operator` - operator
+         *     * `auditor` - auditor
+         *     * `viewer` - viewer
+         * @enum {string}
+         */
+        RoleEnum: "org_admin" | "operator" | "auditor" | "viewer";
+        SessionUser: {
+            /** Format: uuid */
+            id: string;
+            username: string;
+            is_platform_admin: boolean;
+        };
         UnavailableHealth: {
             status: components["schemas"]["UnavailableHealthStatusEnum"];
         };
@@ -73,6 +510,87 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    auth_csrf_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CSRFToken"];
+                };
+            };
+        };
+    };
+    auth_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["LoginInput"];
+                "multipart/form-data": components["schemas"]["LoginInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
+    auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUser"];
+                };
+            };
+        };
+    };
     healthLive: {
         parameters: {
             query?: never;
@@ -115,6 +633,477 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UnavailableHealth"];
+                };
+            };
+        };
+    };
+    organizations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationAccess"][];
+                };
+            };
+        };
+    };
+    organizations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationAccess"];
+                };
+            };
+        };
+    };
+    organizations_audit_events_retrieve: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                search?: string;
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditEventPage"];
+                };
+            };
+        };
+    };
+    organizations_departments_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `inactive` - inactive
+                 *     * `all` - all
+                 */
+                state?: "active" | "inactive" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentPage"];
+                };
+            };
+        };
+    };
+    organizations_departments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewDepartment"];
+                "application/x-www-form-urlencoded": components["schemas"]["NewDepartment"];
+                "multipart/form-data": components["schemas"]["NewDepartment"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOutput"];
+                };
+            };
+        };
+    };
+    organizations_departments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                department_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOutput"];
+                };
+            };
+        };
+    };
+    organizations_departments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                department_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEditDepartment"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEditDepartment"];
+                "multipart/form-data": components["schemas"]["PatchedEditDepartment"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOutput"];
+                };
+            };
+        };
+    };
+    organizations_departments_archive_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                department_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOutput"];
+                };
+            };
+        };
+    };
+    organizations_employees_list: {
+        parameters: {
+            query?: {
+                department?: string;
+                page?: number;
+                page_size?: number;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `inactive` - inactive
+                 *     * `all` - all
+                 */
+                state?: "active" | "inactive" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeePage"];
+                };
+            };
+        };
+    };
+    organizations_employees_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewEmployee"];
+                "application/x-www-form-urlencoded": components["schemas"]["NewEmployee"];
+                "multipart/form-data": components["schemas"]["NewEmployee"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+        };
+    };
+    organizations_employees_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employee_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+        };
+    };
+    organizations_employees_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employee_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEditEmployee"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEditEmployee"];
+                "multipart/form-data": components["schemas"]["PatchedEditEmployee"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+        };
+    };
+    organizations_memberships_list: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                search?: string;
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipPage"];
+                };
+            };
+        };
+    };
+    organizations_memberships_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["NewMembership"];
+                "multipart/form-data": components["schemas"]["NewMembership"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipOutput"];
+                };
+            };
+        };
+    };
+    organizations_memberships_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                membership_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipOutput"];
+                };
+            };
+        };
+    };
+    organizations_memberships_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                membership_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEditMembership"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEditMembership"];
+                "multipart/form-data": components["schemas"]["PatchedEditMembership"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipOutput"];
+                };
+            };
+        };
+    };
+    platform_organizations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationOutput"][];
+                };
+            };
+        };
+    };
+    platform_organizations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewOrganization"];
+                "application/x-www-form-urlencoded": components["schemas"]["NewOrganization"];
+                "multipart/form-data": components["schemas"]["NewOrganization"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationOutput"];
+                };
+            };
+        };
+    };
+    platform_organizations_archive_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationOutput"];
                 };
             };
         };

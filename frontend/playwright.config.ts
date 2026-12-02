@@ -20,5 +20,10 @@ export default defineConfig({
   projects: [
     { name: "browser", testMatch: "**/status.pw.ts" },
     { name: "outages", testMatch: "**/outages.pw.ts" },
+    {
+      name: "organizations",
+      testMatch: "**/organizations.pw.ts",
+      use: { trace: "off", actionTimeout: 12_000 },
+    },
   ],
 });

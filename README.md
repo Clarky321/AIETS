@@ -98,13 +98,24 @@ uv run --project backend --frozen python scripts/contract.py --write
 uv run --project backend --frozen python scripts/contract.py
 ```
 
-Интеграционный [smoke](scripts/smoke.py) временно останавливает PostgreSQL и затем запускает его снова. Запускайте его на выделенном проекте Compose с отдельным env-файлом и свободным портом. При необходимости измените `WEB_PORT` в env-файле и URL в проверке.
+## Инструменты управления и проверки
 
 ```sh
-docker compose --env-file .env.smoke -p itam-m0-smoke up --build --wait --wait-timeout 120
-python scripts/smoke.py --env-file .env.smoke --project itam-m0-smoke --url http://127.0.0.1:8080
-docker compose --env-file .env.smoke -p itam-m0-smoke down
+python scripts/project.py doctor
+python scripts/project.py start --build
+python scripts/project.py status
+python scripts/project.py smoke
+python scripts/project.py verify --quick
+python scripts/project.py logs --tail 50 backend web
+python scripts/project.py restart
+python scripts/project.py stop
 ```
+
+Команды запуска используют `.env` в корне. Можно передать `--env-file` и `--project`. `status` выводит исходный SHA и метки запущенных образов. Метка `unknown` означает, что образ собран без метаданных исходников. `--build` явно пересобирает образы, `stop` и `restart` сохраняют PostgreSQL. `smoke --url http://127.0.0.1:8080` проверяет уже работающий экземпляр запросами чтения.
+
+Windows-обёртки в [tools/windows](tools/windows/) можно запускать двойным щелчком, из CMD, PowerShell и терминала VS Code. Они принимают те же аргументы, возвращают код Python и завершаются без паузы. В терминале используйте `tools\\windows\\03-status.bat --help` для примера справки. Для нативного Python 3.13 в Windows также подходит `py -3.13 scripts/project.py`.
+
+Полная проверка — `python scripts/project.py verify --full`. Она создаёт отдельный Compose-проект, PostgreSQL и том. Отдельные группы доступны через `test --group`, включая `e2e`; совместное использование с рабочим стеком описано в [TESTING.md](docs/TESTING.md).
 
 ## Production-shaped конфигурация
 
@@ -116,4 +127,4 @@ docker compose --env-file .env.smoke -p itam-m0-smoke down
 
 - [Архитектура](docs/ARCHITECTURE.md) и [ADR](docs/adr/)
 - [Продукт](docs/PRODUCT.md), [модель учёта](docs/DOMAIN.md), [UI](docs/UI.md) и [безопасность](docs/SECURITY.md)
-- [Дорожная карта](docs/ROADMAP.md), [решения владельца](docs/DECISIONS.md) и [доставка](docs/DELIVERY.md)
+- [Дорожная карта](docs/ROADMAP.md), [решения владельца](docs/DECISIONS.md), [доставка и приёмка](docs/DELIVERY.md), [проверки](docs/TESTING.md)

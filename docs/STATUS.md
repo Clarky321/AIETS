@@ -5,7 +5,7 @@
 | Этап | Статус |
 |---|---|
 | M0 | COMPLETED — принят владельцем и слит в main |
-| M1 | IN_PROGRESS |
+| M1 | CI_PENDING — локальные проверки прошли, ожидается CI опубликованной ревизии |
 | M2 | NOT_STARTED |
 | M3 | NOT_STARTED |
 | M4 | NOT_STARTED |

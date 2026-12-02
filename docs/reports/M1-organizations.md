@@ -1,6 +1,6 @@
 # Отчёт M1 — организации, идентификация и RBAC
 
-**CI_PENDING.** Локальный FULL прошёл. GitHub Actions подтвердит опубликованную ревизию. [План](../plans/M1-organizations.md)
+**READY_FOR_REVIEW.** Локальный FULL и GitHub Actions прошли. Итоговый SHA и контрольный прогон указаны в [PR #2](https://github.com/Clarky321/AIETS/pull/2). [План](../plans/M1-organizations.md)
 
 ## Принятие M0
 
@@ -34,6 +34,10 @@
 | Compose и браузер | FULL строит образы, применяет миграции, выполняет smoke и Playwright | 8 E2E, из них 4 сценария M1. Стабильная проверка выполняет вход и справочники до имитации отказов общих сервисов |
 | Безопасность | Gitleaks, pip-audit, pnpm audit, Trivy в FULL | Код 0 |
 | Статическая проверка CI | `actionlint -color=false .github/workflows/ci.yml` | Код 0 |
+
+## Git и удалённая проверка
+
+Рабочая ветка `feat/m1-organizations` создана от принятой `main`. Реализация включает коммиты `7fe7573` (приёмка M0 и план), `c582c87` (backend, миграции и API), `8457a13` (UI и E2E), `5b2d358` (документация). На функциональной ревизии `5b2d3582b17665dda3921328657cb0b349f31ecc` GitHub подтвердил 33 PASS на чистом рабочем дереве. Обязательное задание сохраняет имя `Verify M0`. Контрольный SHA и его проверки указаны в PR. [Функциональный прогон CI](https://github.com/Clarky321/AIETS/actions/runs/46983121209) · [Проверки PR](https://github.com/Clarky321/AIETS/pull/2/checks)
 
 ## Ручная приёмка
 

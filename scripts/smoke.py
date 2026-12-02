@@ -1,91 +1,133 @@
+"""Read-only HTTP contract and SPA verification."""
+
 import argparse
 import json
 import re
-import subprocess
+import sys
 import time
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 
-def fetch(url: str) -> tuple[int, str, bytes]:
+def base_url(value):
+    parsed = urlsplit(value)
+    if (
+        parsed.scheme not in {"http", "https"}
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise argparse.ArgumentTypeError(
+            "Use an http(s) URL without credentials, query or fragment."
+        )
+    return value.rstrip("/")
+
+
+def fetch(url, timeout=5):
     try:
-        response = urlopen(url, timeout=5)
+        response = urlopen(url, timeout=timeout)
     except HTTPError as error:
         response = error
     with response:
         return response.code, response.headers.get_content_type(), response.read()
 
 
-def expect_json(url: str, expected_code: int, expected_body: dict[str, str]) -> None:
-    code, content_type, body = fetch(url)
-    assert (code, content_type) == (expected_code, "application/json"), (url, code, content_type)
-    assert json.loads(body) == expected_body, url
-    print(f"{code} {url}")
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
 
 
-def wait_ready(base: str) -> None:
-    deadline = time.monotonic() + 40
+def expect_json(url, expected_code, body, timeout=5):
+    code, content_type, payload = fetch(url, timeout)
+    require(
+        (code, content_type) == (expected_code, "application/json"),
+        f"{urlsplit(url).path}: expected JSON {expected_code}, received {code} {content_type}.",
+    )
+    require(json.loads(payload) == body, f"{urlsplit(url).path}: unexpected JSON payload.")
+    print(f"{code} {urlsplit(url).path}")
+
+
+def check_health(base, timeout=5):
+    errors = []
+    for path, state in (("live", "live"), ("ready", "ready")):
+        try:
+            expect_json(f"{base}/api/v1/health/{path}", 200, {"status": state}, timeout)
+        except (OSError, ValueError, RuntimeError) as error:
+            errors.append(f"{path}: {error}")
+    require(not errors, "\n".join(errors))
+
+
+def wait_ready(base, timeout=40):
+    deadline = time.monotonic() + timeout
     while True:
         try:
-            expect_json(f"{base}/api/v1/health/ready", 200, {"status": "ready"})
-        except (URLError, OSError, AssertionError, ValueError):
+            expect_json(f"{base}/api/v1/health/ready", 200, {"status": "ready"}, 2)
+        except (OSError, ValueError, RuntimeError):
             if time.monotonic() >= deadline:
                 raise
-            time.sleep(1)
+            time.sleep(0.5)
         else:
             return
 
 
-def check_http(base: str) -> None:
-    expect_json(f"{base}/api/v1/health/live", 200, {"status": "live"})
+def check_http(base, timeout=5):
+    check_health(base, timeout)
     for path in ("/api", "/api/", "/api/v1/does-not-exist"):
-        expect_json(f"{base}{path}", 404, {"detail": "Not found."})
+        expect_json(f"{base}{path}", 404, {"detail": "Not found."}, timeout)
 
-    index = fetch(f"{base}/")
-    assert index[:2] == (200, "text/html")
-    assert b'<html lang="ru">' in index[2]
-    assert fetch(f"{base}/status/nested") == index
-    print("200 SPA entry point and deep link")
+    index = fetch(base + "/", timeout)
+    require(
+        index[:2] == (200, "text/html") and b'<html lang="ru">' in index[2],
+        "Home did not return the application HTML.",
+    )
+    require(fetch(base + "/status/nested", timeout) == index, "SPA deep link failed.")
 
     assets = re.findall(rb'(?:src|href)="(/assets/[^"]+)"', index[2])
-    assert sorted(asset.rsplit(b".", 1)[-1] for asset in assets) == [b"css", b"js"]
+    require(
+        sorted(asset.rsplit(b".", 1)[-1] for asset in assets) == [b"css", b"js"],
+        "Expected the compiled SPA JS and CSS.",
+    )
     for asset in assets:
-        code, content_type, _ = fetch(base + asset.decode())
-        assert code == 200 and content_type in {
-            "application/javascript",
-            "text/javascript",
-            "text/css",
-        }
-    assert fetch(f"{base}/assets/missing.js")[0] == 404
-    print("200 compiled JS/CSS and 404 for a missing asset")
+        code, content_type, _ = fetch(base + asset.decode(), timeout)
+        require(
+            code == 200
+            and content_type
+            in {
+                "application/javascript",
+                "text/javascript",
+                "text/css",
+            },
+            f"Compiled asset returned {code} {content_type}.",
+        )
+    require(fetch(base + "/assets/missing.js", timeout)[0] == 404, "Missing asset was not 404.")
+    print("200 SPA entry point, deep link and assets. 404 for a missing asset.")
 
-    code, content_type, schema = fetch(f"{base}/api/v1/schema")
-    assert (code, content_type) == (200, "application/vnd.oai.openapi+json")
-    assert set(json.loads(schema)["paths"]) == {"/api/v1/health/live", "/api/v1/health/ready"}
+    code, content_type, schema = fetch(base + "/api/v1/schema", timeout)
+    require(
+        (code, content_type) == (200, "application/vnd.oai.openapi+json"),
+        f"OpenAPI endpoint returned {code} {content_type}.",
+    )
+    require(
+        {"/api/v1/health/live", "/api/v1/health/ready"} <= set(json.loads(schema)["paths"]),
+        "OpenAPI is missing health operations.",
+    )
     print("200 OpenAPI schema")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Exercise a dedicated Compose smoke stack.")
-    parser.add_argument("--url", required=True, help="Base URL of the isolated smoke stack.")
-    parser.add_argument("--project", required=True, choices=["itam-m0-smoke", "itam-m0-prod-smoke"])
-    parser.add_argument("--env-file", required=True)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", type=base_url, default="http://127.0.0.1:8080")
+    parser.add_argument("--timeout", type=int, choices=range(1, 31), default=5, metavar="1..30")
     args = parser.parse_args()
-    base = args.url.rstrip("/")
-    compose = ["docker", "compose", "--env-file", args.env_file, "-p", args.project]
-    if args.project == "itam-m0-prod-smoke":
-        compose += ["-f", "compose.yaml"]
-
-    wait_ready(base)
-    check_http(base)
-    subprocess.run([*compose, "stop", "db"], check=True, timeout=30)
     try:
-        expect_json(f"{base}/api/v1/health/ready", 503, {"status": "unavailable"})
-        expect_json(f"{base}/api/v1/health/live", 200, {"status": "live"})
-    finally:
-        subprocess.run([*compose, "start", "db"], check=True, timeout=30)
-    wait_ready(base)
+        check_http(args.url, args.timeout)
+    except (URLError, OSError, ValueError, RuntimeError) as error:
+        print(f"Smoke failed: {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

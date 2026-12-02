@@ -1,37 +1,130 @@
-# IT Asset Manager — комплект запуска разработки
+# IT Asset Manager
 
-Версия документации: 0.1 · 02.12.2026 · Статус: проектирование, код приложения ещё не создан.
+Внутренняя self-hosted система учёта ИТ-активов. M0 предоставляет начальную схему PostgreSQL, health API и русскоязычную страницу состояния. Прогресс и результаты проверок указаны в [статусе проекта](docs/STATUS.md) и [плане M0](docs/plans/M0-foundation.md).
 
-Внутренняя self-hosted система учёта ИТ-активов и запасов нескольких организаций: 7ЦВЕТОВ, 7ЦВЕТОВ-ДЕКОР, ПРОСТОЦВЕТЫ и любых будущих организаций. Не ERP, не HelpDesk, не бухгалтерская система.
+## Запуск в Docker на Windows и Linux
 
-## Как начать
+Нужны Git, Docker Engine с Linux-контейнерами и плагин Compose v2 или новее. На Windows подходит Docker Desktop. Скопируйте шаблон в корне проекта.
 
-1. Создать пустой приватный Git-репозиторий (рабочее имя `it-asset-manager`). Распаковать содержимое архива в его корень, сохранив скрытый каталог `.agents/`.
-2. Открыть именно корень проекта в VS Code/Codex. Проверить Git, Docker Desktop/Compose v2 (Linux containers), Python/uv и Node/pnpm при нативном запуске. Для Windows использовать WSL2 при необходимости; не создавать отдельную копию проекта внутри worktree без запроса владельца.
-3. Прочитать [описание продукта](docs/PRODUCT.md), [архитектуру](docs/ARCHITECTURE.md), [модель учёта](docs/DOMAIN.md), [план](docs/ROADMAP.md) и [открытые вопросы](docs/DECISIONS.md). Решения предложены, а не утверждены компанией. M0 может принять обратимые технические решения, но не закрывать бизнес-вопросы самовольно.
-4. Закоммитить стартовую документацию (не добавлять реальные данные сотрудников). Открыть Codex и передать полный текст [первого промпта](prompts/M0-foundation.md).
-5. Проверить отчёт Codex, запуск и CI. Только после принятия M0 перейти к M1 отдельной задачей. Следующие промпты уже лежат в `prompts/`.
+```powershell
+Copy-Item .env.example .env
+```
 
-## Карта документов
+```bash
+cp .env.example .env
+```
 
-| Файл | Назначение |
+Заполните `POSTGRES_PASSWORD` случайным паролем и `DJANGO_SECRET_KEY` случайной строкой длиной от 50 символов. Для генерации каждого значения можно использовать `python -c "import secrets; print(secrets.token_hex(32))"`. Оставьте `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1` для локального запуска. Не сохраняйте заполненный `.env` в Git.
+
+```sh
+docker compose config --quiet
+docker compose up --build --wait --wait-timeout 120
+docker compose ps --all
+docker compose logs migrate
+```
+
+Откройте [страницу состояния](http://127.0.0.1:8080/). Nginx доступен на `127.0.0.1:8080`. Порт можно изменить через `WEB_PORT`. Backend и PostgreSQL доступны внутри сети Compose. `migrate` завершает работу с кодом 0 после применения миграций, затем запускаются Gunicorn и Nginx.
+
+```sh
+curl http://127.0.0.1:8080/api/v1/health/live
+curl http://127.0.0.1:8080/api/v1/health/ready
+docker compose down
+```
+
+В Windows PowerShell при необходимости используйте `curl.exe`. Команда `down` сохраняет именованный том `db-data`.
+
+## Нативная разработка
+
+Нужны Python 3.13, uv 0.13.12, Node.js 24 LTS и pnpm 12.25.1. Версию pnpm читает Corepack из `frontend/package.json`. Вместо Corepack можно установить `npm install --global pnpm@12.25.1` и вызывать `pnpm` напрямую. На Windows uv можно установить командой `py -3.13 -m pip install --user uv==0.13.12` и вызывать через `py -3.13 -m uv`, если `uv` отсутствует в PATH.
+
+Поднимите PostgreSQL с локальным портом. Для другого порта задайте одинаковые значения `DEV_DB_PORT` и `POSTGRES_PORT` в `.env`.
+
+```sh
+docker compose -f compose.yaml -f compose.dev-db.yaml up --wait db
+```
+
+Из каталога `backend/` выполните команды в первом терминале.
+
+```sh
+uv sync --locked
+uv run --frozen --env-file ../.env python manage.py migrate --noinput
+uv run --frozen --env-file ../.env python manage.py runserver 127.0.0.1:8000
+```
+
+Из каталога `frontend/` выполните команды во втором терминале.
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Откройте [Vite](http://127.0.0.1:5173/). Запросы к `/api` идут через прокси Vite на Django `127.0.0.1:8000`. После остановки обоих процессов PostgreSQL можно остановить командой `docker compose -f compose.yaml -f compose.dev-db.yaml down`.
+
+## API и проверки
+
+| Метод и путь | Результат |
 |---|---|
-| `AGENTS.md` | Постоянные правила для Codex |
-| `PLANS.md` | Формат выполнения больших задач и контроль прогресса |
-| `docs/PRODUCT.md` | Цели, требования, сценарии, MVP и границы |
-| `docs/RESEARCH.md` | Аналоги, выводы и ссылки |
-| `docs/ARCHITECTURE.md` | Стек, компоненты, API, структура репозитория |
-| `docs/DOMAIN.md` | ER-модель, инварианты, операции и конкурентность |
-| `docs/SECURITY.md` | Модель доступа, безопасность, негативные тесты |
-| `docs/UI.md` | Навигация, сценарии и требования к UX |
-| `docs/DELIVERY.md` | Git, CI/CD, эксплуатация, резервирование |
-| `docs/ROADMAP.md` | Этапы, подэтапы и критерии приёмки |
-| `docs/DECISIONS.md` | Допущения и вопросы для владельца |
-| `docs/STATUS.md` | Текущее состояние и следующий шаг |
-| `docs/adr/` | Архитектурные решения (черновики до принятия) |
-| `prompts/` | Стартовый промпт и задания для каждого этапа |
-| `.agents/skills/` | Повторяемые рабочие процедуры Codex |
+| `GET /api/v1/health/live` | `200 {"status":"live"}`, без запроса к БД |
+| `GET /api/v1/health/ready` | `200 {"status":"ready"}` после запроса к БД, `503 {"status":"unavailable"}` при отказе подключения |
+| `GET /api/v1/schema` | Публичная схема OpenAPI в JSON |
+| Неизвестный путь API | `404 {"detail":"Not found."}` |
 
-Codex распознаёт `AGENTS.md` и навыки с именем `SKILL.md` (в единственном числе). Если IDE не показала навыки, проверить `/skills` и расположение `.agents/skills/`; можно также явно попросить прочитать нужный файл. Источники: https://learn.chatgpt.com/docs/agent-configuration/agents-md и https://learn.chatgpt.com/docs/build-skills.
+Из `backend/`. Для миграций и pytest используйте выделенный локальный PostgreSQL и роль с правом создавать тестовую БД.
 
-Этот набор не включает Dockerfile, миграции, CI YAML или исполняемый код намеренно: их создаёт и проверяет Codex на M0 под фактическую среду. Архив не разворачивает приложение сам по себе.
+```sh
+uv run --frozen ruff check --config pyproject.toml . ../scripts
+uv run --frozen ruff format --check --config pyproject.toml . ../scripts
+uv run --frozen mypy
+uv run --frozen python manage.py check
+uv run --frozen --env-file ../.env python manage.py makemigrations --check --dry-run
+uv run --frozen --env-file ../.env python manage.py migrate --check
+uv run --frozen --env-file ../.env pytest
+```
+
+Из `frontend/`.
+
+```sh
+corepack pnpm lint
+corepack pnpm format:check
+corepack pnpm typecheck
+corepack pnpm test
+corepack pnpm build
+```
+
+Из корня после установки обоих наборов зависимостей. Команда с `--write` обновляет [OpenAPI](openapi.yaml) и [типы клиента](frontend/src/api/schema.d.ts). Команда без аргумента проверяет дрейф обоих файлов.
+
+```sh
+uv run --project backend --frozen python scripts/contract.py --write
+uv run --project backend --frozen python scripts/contract.py
+```
+
+## Инструменты управления и проверки
+
+```sh
+python scripts/project.py doctor
+python scripts/project.py start --build
+python scripts/project.py status
+python scripts/project.py smoke
+python scripts/project.py verify --quick
+python scripts/project.py logs --tail 50 backend web
+python scripts/project.py restart
+python scripts/project.py stop
+```
+
+Команды запуска используют `.env` в корне. Можно передать `--env-file` и `--project`. `status` выводит исходный SHA и метки запущенных образов. Метка `unknown` означает, что образ собран без метаданных исходников. `--build` явно пересобирает образы, `stop` и `restart` сохраняют PostgreSQL. `smoke --url http://127.0.0.1:8080` проверяет уже работающий экземпляр запросами чтения.
+
+Windows-обёртки в [tools/windows](tools/windows/) можно запускать двойным щелчком, из CMD, PowerShell и терминала VS Code. Они принимают те же аргументы, возвращают код Python и завершаются без паузы. В терминале используйте `tools\windows\03-status.bat --help` для примера справки. Для нативного Python 3.13 в Windows также подходит `py -3.13 scripts/project.py`.
+
+Полная проверка — `python scripts/project.py verify --full`. Она создаёт отдельный Compose-проект, PostgreSQL и том. Отдельные группы доступны через `test --group`, включая `e2e`; совместное использование с рабочим стеком описано в [TESTING.md](docs/TESTING.md).
+
+## Production-shaped конфигурация
+
+`docker compose --env-file .env -f compose.yaml config --quiet` проверяет базовую конфигурацию без локального override. В этом режиме Django включает redirect на HTTPS для API, Secure cookies и HSTS для хоста. Nginx публикуется на loopback. Перед ним нужен доверенный TLS-терминатор, который перенаправляет HTTP на HTTPS, сохраняет `Host` и сам устанавливает `X-Forwarded-Proto`. Укажите точные имена хостов в `DJANGO_ALLOWED_HOSTS`. Параметры `DJANGO_HSTS_INCLUDE_SUBDOMAINS` и `DJANGO_HSTS_PRELOAD` включаются после подтверждения области домена. TLS и отдельные роли БД входят в подготовку пилота по [плану доставки](docs/DELIVERY.md).
+
+Первичный запуск на пустом томе создаёт таблицы Django и `accounts_user`. Повторный запуск миграций проверяет историю и применяет только новые миграции. Перед обновлением используемой БД снимите резервную копию. При откате приложения сохраните том и проверьте совместимость схемы с предыдущей версией. Для несовместимых изменений используйте согласованное восстановление или исправление следующей миграцией.
+
+## Проектные документы
+
+- [Архитектура](docs/ARCHITECTURE.md) и [ADR](docs/adr/)
+- [Продукт](docs/PRODUCT.md), [модель учёта](docs/DOMAIN.md), [UI](docs/UI.md) и [безопасность](docs/SECURITY.md)
+- [Дорожная карта](docs/ROADMAP.md), [решения владельца](docs/DECISIONS.md), [доставка и приёмка](docs/DELIVERY.md), [проверки](docs/TESTING.md)

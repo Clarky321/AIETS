@@ -1,12 +1,12 @@
 ---
 name: ci-release
-description: "Use when modifying dependency locks, Docker, GitHub Actions, CI failures, release images, deployment or restore drills."
+description: Maintain AIETS dependency locks, Docker, GitHub Actions, release images and rollout or restore procedures.
 ---
 
-# ci-release
+# CI и выпуск
 
-1. Прочитай docs/DELIVERY.md, проверь среду и текущий CI. Зафиксируй воспроизводимый failure.
-2. Frozen installs, pinned stable versions, minimal permissions, no secrets. Не обходи lint/tests.
-3. Проверь PostgreSQL migrations/tests, frontend build, schema drift, Compose smoke, health. Проверяй logs/exit codes.
-4. Release only after checks, immutable digests, staging, backup/migration/rollback plan. Production deploy, push, destructive operations только с разрешения.
-5. Отчитайся отдельно о локальных checks и фактическом remote CI; restore доказывается на отдельной среде.
+1. Прочитай [регламент доставки](../../../docs/DELIVERY.md), проверь окружение и текущий CI. Воспроизведи сбой и сохрани код выхода.
+2. Используй frozen installs, закреплённые версии и actions, минимальные разрешения. Сохраняй проверки безопасности и обязательные технические проверки.
+3. Через `project-verification` проверь PostgreSQL, миграции, frontend, контракт, Compose, smoke и браузер. Проверки CI и локальные команды должны использовать общий механизм.
+4. Публикуй рабочую ветку и исправления в рамках разрешённого Git-процесса. Развёртывание production, публикация релизных образов и разрушительные операции требуют отдельного разрешения.
+5. Дождись удалённого CI на итоговом SHA, укажи локальные и удалённые результаты в отчёте. Для выпуска нужны immutable digests, staging, план миграций, резервного копирования и отката.

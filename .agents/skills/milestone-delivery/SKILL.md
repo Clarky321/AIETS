@@ -1,12 +1,12 @@
 ---
 name: milestone-delivery
-description: "Use when implementing or reviewing an ITAM milestone, planning a multi-step task, or preparing a handoff."
+description: Plan, implement, verify and hand off an AIETS milestone or sub-milestone for owner acceptance.
 ---
 
-# milestone-delivery
+# Доставка milestone
 
-1. Прочитай AGENTS.md, PLANS.md, STATUS, ROADMAP и DECISIONS. Проверь, что предыдущий этап принят; не расширяй scope.
-2. Проверь git status/branch, среду и существующие изменения. Создай план с measurable acceptance.
-3. Реализуй небольшие вертикальные срезы, тестируй после каждого. Для архитектурных отклонений создай ADR.
-4. Прогони реальные проверки; обнови STATUS, план и инструкции.
-5. Итог COMPLETE только при выполненных критериях; иначе PARTIAL/BLOCKED с конкретными командами и причинами. Не переходи к следующему этапу.
+1. Прочитай `AGENTS.md`, `PLANS.md`, STATUS, ROADMAP, DECISIONS и [регламент доставки](../../../docs/DELIVERY.md). Проверь приёмку предыдущего этапа и границы текущей задачи.
+2. Проверь Git и изменения пользователя. Используй ветку milestone и создай план с измеримыми критериями.
+3. Реализуй проверяемые вертикальные срезы и запиши архитектурные решения. Используй `project-verification` для локальной проверки.
+4. Проверь состав коммитов и отсутствие секретов. Опубликуй рабочую ветку и создай или обнови PR. Дожидайся CI и исправляй сбои.
+5. Запиши результат для итогового SHA. При зелёных проверках передай READY_FOR_REVIEW на пользовательскую приёмку. Условия APPROVED, Merge и перехода к следующему этапу определены в регламенте доставки.

@@ -1,13 +1,16 @@
 # Дорожная карта разработки
 
-Каждый подэтап — отдельная задача и обозримый PR. Не реализовывать все milestones одновременно. Сначала M0, затем отдельное принятие владельцем. Все этапы имеют требования из PRODUCT, DOMAIN, SECURITY, UI и DELIVERY. Оценки трудозатрат не фиксируем до M0 и проверки команды/инфраструктуры.
+Каждый milestone ведётся в собственной ветке и PR. Подэтапы фиксируются отдельными коммитами. Следующий milestone начинается после приёмки и слияния по [регламенту доставки](DELIVERY.md). Все этапы имеют требования из PRODUCT, DOMAIN, SECURITY, UI и DELIVERY. Оценки трудозатрат не фиксируем до M0 и проверки команды/инфраструктуры.
 
 ## M0 — Foundation / инженерный фундамент
+
+[План и результаты M0](plans/M0-foundation.md) · [План финализации M0.5](plans/M0.5-development-workflow.md)
 
 - M0.1: инвентаризация среды, ADR выбора стека, структура репозитория, gitignore, env.example, правила зависимостей и lock-файлы. Python/Django с custom User до первой миграции, Node/Vite React shell, реальные минимальные тесты.
 - M0.2: PostgreSQL, Django settings, миграции только accounts/framework, health live/ready, минимальный OpenAPI, typed API client; базовый UI с реальной проверкой readiness, без фиктивных бизнес-экранов.
 - M0.3: Docker multi-stage builds, compose dev и production-shaped baseline, Nginx same-origin, migration job, persistence, dev instructions для Windows/Linux. Нет публичной БД в production.
 - M0.4: CI backend/frontend/contract/smoke/security baseline, frozen dependencies, lint/types/test/build, документация и отчёт.
+- M0.5: регламент Git и приёмки, кроссплатформенный CLI и BAT, постоянные E2E, общая локальная и CI-верификация, PR и фактический CI на итоговом SHA.
 - Приёмка: чистый checkout воспроизводим; PostgreSQL и миграции успешны; `/api/v1/health/live` и ready дают ожидаемый результат; недоступная БД → readiness 503; API 404 не становится SPA HTML; браузер отображает реальный статус; lint/typecheck/tests/build, compose smoke и schema drift проверены. CI выполнен при наличии remote или явно pending. Не добавлять организации/категории/складские модели, логин и бизнес-операции. Не начинать M1.
 
 ## M1 — Organizations, Identity & RBAC

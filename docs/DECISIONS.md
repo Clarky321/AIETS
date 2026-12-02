@@ -4,7 +4,8 @@
 
 | Вопрос | Предлагаемый default | Когда подтвердить |
 |---|---|---|
-| Название проекта и репозиторий | IT Asset Manager / it-asset-manager, private GitHub | M0 |
+| Название проекта и репозиторий | IT Asset Manager / AIETS. Действующий GitHub remote `Clarky321/AIETS` публичный. | M0.5 |
+| Git и приёмка | Ветка и PR на milestone, Conventional Commits, локальные и удалённые проверки, явная пользовательская приёмка. [Регламент](DELIVERY.md) | Принято в M0.5 |
 | Стек | Django 5.2 LTS + DRF + React/Vite/TS + PostgreSQL 17 | M0 |
 | Деплой | Внутренняя Linux VM, Docker Compose, Nginx; Windows dev | M0/M7 |
 | Организации | Изолированные пространства, общая БД, отдельный org-owned каталог | M1 |

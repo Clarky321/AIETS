@@ -12,7 +12,7 @@ M7.1–M7.3: security/perf review, E2E, release images/digests, staging/deploy w
 
 ## Не входит
 
-Не деплоить production, не импортировать реальные данные и не пушить без явного разрешения владельца.
+Production deployment, импорт реальных данных и публикация релизных образов требуют отдельного разрешения владельца. Рабочая ветка, PR и CI ведутся по `docs/DELIVERY.md`.
 
 ## Процесс
 

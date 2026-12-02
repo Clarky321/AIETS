@@ -9,138 +9,19 @@ on:
 permissions:
   contents: read
 
-env:
-  UV_VERSION: "0.13.12"
-  PNPM_VERSION: "12.25.1"
+concurrency:
+  group: aiets-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  backend:
+  verify:
+    name: Verify M0
     runs-on: ubuntu-24.04
-    env:
-      POSTGRES_DB: itam
-      POSTGRES_USER: itam
-      POSTGRES_PASSWORD: local-ci-db-only
-      POSTGRES_HOST: 127.0.0.1
-      DJANGO_SETTINGS_MODULE: config.settings.test
-    services:
-      postgres:
-        image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
-        env:
-          POSTGRES_DB: itam
-          POSTGRES_USER: itam
-          POSTGRES_PASSWORD: local-ci-db-only
-        ports:
-          - "5432:5432"
-        options: >-
-          --health-cmd "pg_isready -h 127.0.0.1 -U itam -d itam"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 10
-    defaults:
-      run:
-        working-directory: backend
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: "3.13"
-      - run: python -m pip install "uv==$UV_VERSION"
-      - run: uv sync --locked
-      - run: uv run --frozen ruff check --config pyproject.toml . ../scripts
-      - run: uv run --frozen ruff format --check --config pyproject.toml . ../scripts
-      - run: uv run --frozen mypy
-      - run: uv run --frozen python manage.py check
-      - run: uv run --frozen python manage.py makemigrations --check --dry-run
-      - run: uv run --frozen python manage.py migrate --noinput
-      - run: uv run --frozen python manage.py migrate --check
-      - run: uv run --frozen pytest
-
-  frontend:
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version-file: frontend/.node-version
-          package-manager-cache: false
-      - run: npm install --global "pnpm@$PNPM_VERSION"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm format:check
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
-
-  contract:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: "3.13"
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version-file: frontend/.node-version
-          package-manager-cache: false
-      - run: python -m pip install "uv==$UV_VERSION"
-      - run: npm install --global "pnpm@$PNPM_VERSION"
-      - run: uv sync --project backend --locked
-      - run: pnpm --dir frontend install --frozen-lockfile
-      - run: uv run --project backend --frozen python scripts/contract.py
-
-  integration:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Configure the isolated smoke stack
-        run: |
-          {
-            printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)"
-            printf 'DJANGO_SECRET_KEY=%s\n' "$(openssl rand -hex 32)"
-            printf 'DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1\n'
-          } > .env.smoke
-      - run: docker compose --env-file .env.smoke -p itam-m0-smoke config --quiet
-      - run: docker compose --env-file .env.smoke -p itam-m0-smoke -f compose.yaml config --quiet
-      - run: docker compose --env-file .env.smoke -p itam-m0-smoke up --build --wait --wait-timeout 120
-      - run: python3 scripts/smoke.py --env-file .env.smoke --project itam-m0-smoke --url http://127.0.0.1:8080
-      - name: Check Django deployment settings
-        run: >-
-          docker compose --env-file .env.smoke -p itam-m0-smoke exec -T
-          -e DJANGO_HTTPS=1 -e DJANGO_HSTS_INCLUDE_SUBDOMAINS=1 -e DJANGO_HSTS_PRELOAD=1
-          backend python manage.py check --deploy --fail-level WARNING
-      - name: Scan runtime images
-        run: |
-          for image in itam-m0-smoke-backend:local itam-m0-smoke-web:local; do
-            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-              -v itam-trivy-cache:/root/.cache/ \
-              aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-              image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$image"
-          done
-      - name: Collect diagnostics
-        if: failure()
-        run: |
-          docker compose --env-file .env.smoke -p itam-m0-smoke ps --all
-          docker compose --env-file .env.smoke -p itam-m0-smoke logs --no-color --tail 100 migrate backend web
-      - name: Stop the smoke stack
-        if: always()
-        run: docker compose --env-file .env.smoke -p itam-m0-smoke down
-
-  security:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -150,21 +31,17 @@ jobs:
         with:
           node-version-file: frontend/.node-version
           package-manager-cache: false
-      - run: python -m pip install "uv==$UV_VERSION"
-      - run: npm install --global "pnpm@$PNPM_VERSION"
-      - name: Scan Git history for secrets
-        run: >-
-          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro"
-          zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
-          git --redact --no-banner /repo
-      - name: Audit locked Python dependencies
-        working-directory: backend
+      - name: Install pinned developer tools
         run: |
-          uv sync --locked
-          uv export --locked --format requirements-txt --all-groups --output-file "$RUNNER_TEMP/itam-requirements.txt" --quiet
-          uv run --frozen pip-audit --require-hashes -r "$RUNNER_TEMP/itam-requirements.txt"
-      - name: Audit locked frontend dependencies
-        working-directory: frontend
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm audit --audit-level high
+          python -m pip install uv==0.13.12
+          npm install --global pnpm@12.25.1
+      - name: Verify code, schema, containers and browser
+        run: python scripts/project.py verify --ci
+      - name: Upload verification report and synthetic diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: m0-verification
+          path: artifacts/verification/
+          if-no-files-found: warn
+          retention-days: 7

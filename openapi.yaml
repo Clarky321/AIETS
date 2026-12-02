@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: IT Asset Manager API
+  version: 1.0.0
+paths:
+  /api/v1/health/live:
+    get:
+      operationId: healthLive
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveHealth'
+          description: ''
+  /api/v1/health/ready:
+    get:
+      operationId: healthReady
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyHealth'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnavailableHealth'
+          description: ''
+components:
+  schemas:
+    LiveHealth:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/LiveHealthStatusEnum'
+      required:
+      - status
+    LiveHealthStatusEnum:
+      enum:
+      - live
+      type: string
+      description: '* `live` - live'
+    ReadyHealth:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ReadyHealthStatusEnum'
+      required:
+      - status
+    ReadyHealthStatusEnum:
+      enum:
+      - ready
+      type: string
+      description: '* `ready` - ready'
+    UnavailableHealth:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/UnavailableHealthStatusEnum'
+      required:
+      - status
+    UnavailableHealthStatusEnum:
+      enum:
+      - unavailable
+      type: string
+      description: '* `unavailable` - unavailable'

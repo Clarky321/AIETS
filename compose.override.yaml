@@ -1,0 +1,7 @@
+services:
+  migrate:
+    environment:
+      DJANGO_HTTPS: "0"
+  backend:
+    environment:
+      DJANGO_HTTPS: "0"

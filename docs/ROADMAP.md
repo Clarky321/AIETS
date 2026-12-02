@@ -4,6 +4,8 @@
 
 ## M0 — Foundation / инженерный фундамент
 
+Реализация и локальные проверки завершены. Запуск GitHub Actions ожидается после публикации ревизии. [План и результаты M0](plans/M0-foundation.md)
+
 - M0.1: инвентаризация среды, ADR выбора стека, структура репозитория, gitignore, env.example, правила зависимостей и lock-файлы. Python/Django с custom User до первой миграции, Node/Vite React shell, реальные минимальные тесты.
 - M0.2: PostgreSQL, Django settings, миграции только accounts/framework, health live/ready, минимальный OpenAPI, typed API client; базовый UI с реальной проверкой readiness, без фиктивных бизнес-экранов.
 - M0.3: Docker multi-stage builds, compose dev и production-shaped baseline, Nginx same-origin, migration job, persistence, dev instructions для Windows/Linux. Нет публичной БД в production.

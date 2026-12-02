@@ -1,0 +1,103 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172a37;
+  background: #f2f5f7;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-width: 240px;
+}
+
+.shell {
+  width: min(100% - 2rem, 52rem);
+  margin-inline: auto;
+}
+
+.topbar {
+  padding-block: 1.15rem;
+  background: #142a38;
+  color: #fff;
+  font-weight: 650;
+}
+
+main {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.status-panel {
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid #d5dfe5;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.status-message {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.status-indicator {
+  flex: 0 0 0.65rem;
+  height: 0.65rem;
+  margin-top: 0.46rem;
+  border-radius: 50%;
+  background: #5b6d80;
+}
+
+[data-state="ready"] .status-indicator {
+  background: #11734b;
+}
+
+[data-state="unavailable"] .status-indicator {
+  background: #925900;
+}
+
+[data-state="error"] .status-indicator {
+  background: #a92c3f;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0.4rem 0 0;
+  color: #465e6b;
+  line-height: 1.55;
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.625rem 0.9rem;
+  border: 1px solid #aebfc8;
+  border-radius: 0.4rem;
+  background: #f7fafb;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #e7eef2;
+}
+
+button:focus-visible {
+  outline: 3px solid #2877aa;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  color: #566a76;
+  cursor: wait;
+}

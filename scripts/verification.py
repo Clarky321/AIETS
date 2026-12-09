@@ -39,7 +39,7 @@ GROUPS = ("backend", "frontend", "quality", "e2e", "all")
 class Report:
     def __init__(self, mode):
         now = datetime.now().astimezone()
-        self.data = {"date": now.isoformat(), "milestone": "M0", "mode": mode, "checks": []}
+        self.data = {"date": now.isoformat(), "milestone": "M1", "mode": mode, "checks": []}
         self.directory = ARTIFACTS / (now.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8])
         self.directory.mkdir(parents=True)
         self.secrets = ()
@@ -311,7 +311,8 @@ def compose_checks(report, stack, node_ok, node, *, ci, full, e2e):
             AIETS_E2E_ENV=str(stack.env_file),
             AIETS_E2E_ARTIFACTS=str(report.directory / "e2e"),
         )
-        for group in ("browser", "outages"):
+        # Verify ordinary workflows before deliberately interrupting the shared test stack.
+        for group in ("browser", "organizations", "outages"):
             report.run(
                 f"E2E {group}",
                 [*node, "exec", "playwright", "test", "--project", group],

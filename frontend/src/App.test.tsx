@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { App } from "./App";
+import { ServiceStatus } from "./ServiceStatus";
 
 afterEach(() => {
   cleanup();
@@ -12,7 +12,7 @@ describe("service status", () => {
   it("shows loading, then renders the readiness response", async () => {
     const fetch = vi.fn().mockResolvedValue(Response.json({ status: "ready" }));
     vi.stubGlobal("fetch", fetch);
-    render(<App />);
+    render(<ServiceStatus />);
 
     expect(screen.getByText("Проверка подключения")).toBeTruthy();
     expect(await screen.findByText("Сервис готов к работе")).toBeTruthy();
@@ -29,7 +29,7 @@ describe("service status", () => {
         .mockResolvedValueOnce(Response.json({ status: "unavailable" }, { status: 503 }))
         .mockResolvedValueOnce(Response.json({ status: "ready" })),
     );
-    render(<App />);
+    render(<ServiceStatus />);
 
     expect(await screen.findByText("База данных недоступна")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Проверить снова" }));
@@ -38,13 +38,13 @@ describe("service status", () => {
 
   it("shows a network error", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Network error")));
-    render(<App />);
+    render(<ServiceStatus />);
     expect(await screen.findByText("Не удалось проверить состояние")).toBeTruthy();
   });
 
   it("rejects a 200 response with an unexpected payload", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ status: "unavailable" })));
-    render(<App />);
+    render(<ServiceStatus />);
     expect(await screen.findByText("Не удалось проверить состояние")).toBeTruthy();
   });
 });

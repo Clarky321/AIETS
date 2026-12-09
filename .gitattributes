@@ -3,5 +3,5 @@
 *.lock text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
-frontend/src/api/schema.d.ts text eol=lf
+frontend/** text=auto eol=lf
 *.bat text eol=crlf

@@ -29,11 +29,11 @@ def test_unknown_api_route_returns_json_404(method: str) -> None:
     assert response.json() == {"detail": "Not found."}
 
 
-def test_schema_includes_only_health_operations(client: Client) -> None:
+def test_schema_preserves_health_operations(client: Client) -> None:
     response = client.get("/api/v1/schema")
     assert response.status_code == 200
     paths = response.json()["paths"]
-    assert set(paths) == {"/api/v1/health/live", "/api/v1/health/ready"}
+    assert {"/api/v1/health/live", "/api/v1/health/ready"} <= set(paths)
     assert set(paths["/api/v1/health/ready"]["get"]["responses"]) == {"200", "503"}
 
 

@@ -1,11 +1,11 @@
 # Статус проекта
 
-Обновлено 03.12.2026 в рамках M0.5.
+Обновлено 03.12.2026 при переходе к M1.
 
 | Этап | Статус |
 |---|---|
-| M0 | READY_FOR_REVIEW — локальные проверки и GitHub Actions прошли, требуется приёмка владельца |
-| M1 | NOT_STARTED |
+| M0 | COMPLETED — принят владельцем и слит в main |
+| M1 | READY_FOR_REVIEW — локальные проверки и GitHub Actions прошли, требуется приёмка владельца |
 | M2 | NOT_STARTED |
 | M3 | NOT_STARTED |
 | M4 | NOT_STARTED |
@@ -16,4 +16,6 @@
 
 M0 внедрил минимальный Django/DRF и PostgreSQL, health API, OpenAPI/типизированный клиент, страницу состояния и Docker Compose. M0.5 добавил единый CLI, Windows-обёртки, Playwright, CI-отчёты и регламент приёмки.
 
-История M0 — NOT_STARTED → PARTIAL → IN_PROGRESS → CI_PENDING → READY_FOR_REVIEW. Рабочая ветка — `feat/m0-foundation`. [PR #1 и итоговый SHA](https://github.com/Clarky321/AIETS/pull/1) · [Проверки PR](https://github.com/Clarky321/AIETS/pull/1/checks). [Постоянный отчёт](reports/M0-foundation.md) · [Инструкции запуска](../README.md) · [Регламент приёмки](DELIVERY.md).
+История M0 — NOT_STARTED → PARTIAL → IN_PROGRESS → CI_PENDING → READY_FOR_REVIEW. Владелец принял `b7765cee8ee758b4e8a86ddf79302b16f3d80e88`. После APPROVED этап получил COMPLETED в `main` на `92640f8645de1cde2c8e93f27d7dec8a92e89fa0`. [PR #1 и итоговый SHA](https://github.com/Clarky321/AIETS/pull/1) · [Проверки PR](https://github.com/Clarky321/AIETS/pull/1/checks). [Постоянный отчёт](reports/M0-foundation.md) · [Инструкции запуска](../README.md) · [Регламент приёмки](DELIVERY.md).
+
+M1 — IN_PROGRESS → CI_PENDING → READY_FOR_REVIEW. Рабочая ветка `feat/m1-organizations`. [План](plans/M1-organizations.md) · [Отчёт](reports/M1-organizations.md) · [PR #2 и итоговый SHA](https://github.com/Clarky321/AIETS/pull/2).

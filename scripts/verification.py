@@ -39,7 +39,7 @@ GROUPS = ("backend", "frontend", "quality", "e2e", "all")
 class Report:
     def __init__(self, mode):
         now = datetime.now().astimezone()
-        self.data = {"date": now.isoformat(), "milestone": "M1", "mode": mode, "checks": []}
+        self.data = {"date": now.isoformat(), "milestone": "M2", "mode": mode, "checks": []}
         self.directory = ARTIFACTS / (now.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8])
         self.directory.mkdir(parents=True)
         self.secrets = ()

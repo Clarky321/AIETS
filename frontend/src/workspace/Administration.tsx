@@ -226,6 +226,9 @@ export function MembersPanel({
 }
 
 const eventLabels: Record<string, string> = {
+  "catalog.created": "Запись справочника создана",
+  "catalog.changed": "Запись справочника изменена",
+  "catalog.archived": "Запись справочника архивирована",
   "membership.created": "Участник добавлен",
   "membership.changed": "Доступ участника изменён",
   "department.created": "Подразделение создано",

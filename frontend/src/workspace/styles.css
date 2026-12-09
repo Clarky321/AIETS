@@ -248,3 +248,98 @@ th {
     flex-direction: column;
   }
 }
+
+.catalog-section > h3 {
+  margin-block: 0.75rem;
+}
+
+.catalog-actions,
+.catalog-filters {
+  margin-block: 0.75rem;
+}
+
+.catalog-filters {
+  align-items: start;
+}
+
+.catalog-card {
+  margin-top: 1rem;
+}
+
+.catalog-card h4 {
+  font-size: 1.15rem;
+}
+
+.catalog-form {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  max-width: 48rem;
+}
+
+.catalog-form label,
+.catalog-reference {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.catalog-form textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  padding: 0.6rem;
+}
+
+.catalog-form .checkbox,
+.catalog-tree-node,
+.catalog-section > .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.catalog-wide {
+  grid-column: 1 / -1;
+}
+
+.catalog-reference-search {
+  font-size: 0.85rem;
+}
+
+.catalog-link {
+  text-align: left;
+}
+
+.catalog-tree {
+  list-style: none;
+  padding-inline-start: 1.2rem;
+}
+
+.catalog-tree li {
+  margin-block: 0.4rem;
+}
+
+.catalog-tree-node {
+  flex-wrap: wrap;
+}
+
+.catalog-facts {
+  display: grid;
+  gap: 0.45rem 1rem;
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  max-width: 48rem;
+}
+
+.catalog-facts dt {
+  font-weight: 600;
+}
+
+.catalog-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.catalog-description {
+  white-space: pre-wrap;
+}

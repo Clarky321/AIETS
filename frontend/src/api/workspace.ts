@@ -14,7 +14,7 @@ export type State = "active" | "inactive" | "all";
 export type Page<T> = { count: number; next: string | null; previous: string | null; results: T[] };
 export type Search = { page?: number; page_size?: number; search?: string; state?: State };
 
-const client = createClient<paths>({
+export const client = createClient<paths>({
   baseUrl: window.location.origin,
   fetch: (request) =>
     globalThis.fetch(
@@ -39,13 +39,13 @@ function ensure(result: { response: Response; error?: unknown }) {
   if (!result.response.ok) throw new ApiError(result.response.status, result.error);
 }
 
-function value<T>(result: { data?: T; error?: unknown; response: Response }): T {
+export function value<T>(result: { data?: T; error?: unknown; response: Response }): T {
   ensure(result);
   if (result.data === undefined) throw new Error("Missing API response");
   return result.data;
 }
 
-async function csrf(): Promise<Record<string, string>> {
+export async function csrf(): Promise<Record<string, string>> {
   const { csrf_token } = value(await client.GET("/api/v1/auth/csrf"));
   return { "X-CSRFToken": csrf_token };
 }
@@ -180,6 +180,13 @@ export const api = {
 };
 
 const errors: Record<string, string> = {
+  "This value is already in use in this organization.":
+    "Такое значение уже используется в организации.",
+  "Select an active entry in this organization.": "Выберите активную запись этой организации.",
+  "A hierarchy cannot contain cycles.":
+    "Запись не может быть родителем самой себе или своему предку.",
+  "Archive or move active dependent entries first.":
+    "Сначала перенесите или архивируйте активные зависимые записи.",
   "Invalid username or password.": "Неверное имя пользователя или пароль.",
   "An active organization administrator must remain.":
     "В организации должен остаться активный администратор.",

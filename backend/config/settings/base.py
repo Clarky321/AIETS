@@ -12,6 +12,7 @@ INSTALLED_APPS = [
     "apps.organizations",
     "apps.audit",
     "apps.people",
+    "apps.catalog",
 ]
 
 MIDDLEWARE = [

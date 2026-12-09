@@ -55,7 +55,7 @@ class StrictInput(serializers.Serializer[object]):
         return super().to_internal_value(data)
 
 
-def paged[M: Model](name: str, serializer: type[serializers.Serializer[M]]) -> Any:
+def paged(name: str, serializer: type[serializers.Serializer[Any]]) -> Any:
     return inline_serializer(
         name=name,
         fields={

@@ -175,6 +175,203 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuditEventPage'
           description: ''
+  /api/v1/organizations/{org_id}/categories:
+    get:
+      operationId: organizations_categories_list
+      parameters:
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - name
+          - -name
+          - code
+          - -code
+          type: string
+          minLength: 1
+        description: |-
+          * `name` - name
+          * `-name` - -name
+          * `code` - code
+          * `-code` - -code
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: parent
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: roots
+        schema:
+          type: boolean
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - archived
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `archived` - archived
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryPage'
+          description: ''
+    post:
+      operationId: organizations_categories_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/categories/{entry_id}:
+    get:
+      operationId: organizations_categories_retrieve
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryOutput'
+          description: ''
+    patch:
+      operationId: organizations_categories_partial_update
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryInput'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/categories/{entry_id}/archive:
+    post:
+      operationId: organizations_categories_archive
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryOutput'
+          description: ''
   /api/v1/organizations/{org_id}/departments:
     get:
       operationId: organizations_departments_list
@@ -499,6 +696,815 @@ paths:
               schema:
                 $ref: '#/components/schemas/EmployeeOutput'
           description: ''
+  /api/v1/organizations/{org_id}/item-models:
+    get:
+      operationId: organizations_item_models_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: item_type
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: manufacturer
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - name
+          - -name
+          - sku
+          - -sku
+          type: string
+          minLength: 1
+        description: |-
+          * `name` - name
+          * `-name` - -name
+          * `sku` - sku
+          * `-sku` - -sku
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - archived
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `archived` - archived
+          * `all` - all
+      - in: query
+        name: tracking_mode
+        schema:
+          enum:
+          - SERIALIZED
+          - QUANTITY
+          type: string
+          minLength: 1
+        description: |-
+          * `SERIALIZED` - SERIALIZED
+          * `QUANTITY` - QUANTITY
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemModelPage'
+          description: ''
+    post:
+      operationId: organizations_item_models_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemModelInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ItemModelInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ItemModelInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemModelOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/item-models/{entry_id}:
+    get:
+      operationId: organizations_item_models_retrieve
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemModelOutput'
+          description: ''
+    patch:
+      operationId: organizations_item_models_partial_update
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedItemModelInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedItemModelInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedItemModelInput'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemModelOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/item-models/{entry_id}/archive:
+    post:
+      operationId: organizations_item_models_archive
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemModelOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/item-types:
+    get:
+      operationId: organizations_item_types_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - name
+          - -name
+          - code
+          - -code
+          type: string
+          minLength: 1
+        description: |-
+          * `name` - name
+          * `-name` - -name
+          * `code` - code
+          * `-code` - -code
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - archived
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `archived` - archived
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTypePage'
+          description: ''
+    post:
+      operationId: organizations_item_types_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemTypeInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ItemTypeInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ItemTypeInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTypeOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/item-types/{entry_id}:
+    get:
+      operationId: organizations_item_types_retrieve
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTypeOutput'
+          description: ''
+    patch:
+      operationId: organizations_item_types_partial_update
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTypeInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTypeInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedItemTypeInput'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTypeOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/item-types/{entry_id}/archive:
+    post:
+      operationId: organizations_item_types_archive
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemTypeOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/locations:
+    get:
+      operationId: organizations_locations_list
+      parameters:
+      - in: query
+        name: can_store
+        schema:
+          type: boolean
+      - in: query
+        name: kind
+        schema:
+          enum:
+          - site
+          - warehouse
+          - room
+          - shelf
+          - bin
+          type: string
+          minLength: 1
+        description: |-
+          * `site` - site
+          * `warehouse` - warehouse
+          * `room` - room
+          * `shelf` - shelf
+          * `bin` - bin
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - name
+          - -name
+          - code
+          - -code
+          type: string
+          minLength: 1
+        description: |-
+          * `name` - name
+          * `-name` - -name
+          * `code` - code
+          * `-code` - -code
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: parent
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: roots
+        schema:
+          type: boolean
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - archived
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `archived` - archived
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationPage'
+          description: ''
+    post:
+      operationId: organizations_locations_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LocationInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LocationInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/locations/{entry_id}:
+    get:
+      operationId: organizations_locations_retrieve
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationOutput'
+          description: ''
+    patch:
+      operationId: organizations_locations_partial_update
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLocationInput'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/locations/{entry_id}/archive:
+    post:
+      operationId: organizations_locations_archive
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/manufacturers:
+    get:
+      operationId: organizations_manufacturers_list
+      parameters:
+      - in: query
+        name: ordering
+        schema:
+          enum:
+          - name
+          - -name
+          type: string
+          minLength: 1
+        description: |-
+          * `name` - name
+          * `-name` - -name
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+      - in: query
+        name: search
+        schema:
+          type: string
+          maxLength: 120
+      - in: query
+        name: state
+        schema:
+          enum:
+          - active
+          - archived
+          - all
+          type: string
+          minLength: 1
+        description: |-
+          * `active` - active
+          * `archived` - archived
+          * `all` - all
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerPage'
+          description: ''
+    post:
+      operationId: organizations_manufacturers_create
+      parameters:
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManufacturerInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManufacturerInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManufacturerInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/manufacturers/{entry_id}:
+    get:
+      operationId: organizations_manufacturers_retrieve
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerOutput'
+          description: ''
+    patch:
+      operationId: organizations_manufacturers_partial_update
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedManufacturerInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedManufacturerInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedManufacturerInput'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerOutput'
+          description: ''
+  /api/v1/organizations/{org_id}/manufacturers/{entry_id}/archive:
+    post:
+      operationId: organizations_manufacturers_archive
+      parameters:
+      - in: path
+        name: entry_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: org_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organizations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManufacturerOutput'
+          description: ''
   /api/v1/organizations/{org_id}/memberships:
     get:
       operationId: organizations_memberships_list
@@ -710,6 +1716,9 @@ components:
       - department.archived
       - employee.created
       - employee.changed
+      - catalog.created
+      - catalog.changed
+      - catalog.archived
       type: string
       description: |-
         * `login.succeeded` - Login succeeded
@@ -724,6 +1733,9 @@ components:
         * `department.archived` - Department archived
         * `employee.created` - Employee created
         * `employee.changed` - Employee changed
+        * `catalog.created` - Catalog entry created
+        * `catalog.changed` - Catalog entry changed
+        * `catalog.archived` - Catalog entry archived
     AuditEventOutput:
       type: object
       properties:
@@ -788,6 +1800,80 @@ components:
           type: string
       required:
       - csrf_token
+    CategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+      required:
+      - code
+      - name
+    CategoryOutput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        id:
+          type: string
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        parent_name:
+          type:
+          - string
+          - 'null'
+      required:
+      - archived_at
+      - code
+      - id
+      - name
+      - parent
+      - parent_name
+    CategoryPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
     DepartmentOutput:
       type: object
       properties:
@@ -905,6 +1991,202 @@ components:
       - next
       - previous
       - results
+    ItemModelInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        item_type:
+          type: string
+          format: uuid
+        manufacturer:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        sku:
+          type: string
+          maxLength: 80
+        model_no:
+          type: string
+          maxLength: 120
+        tracking_mode:
+          $ref: '#/components/schemas/TrackingModeEnum'
+        description:
+          type: string
+          maxLength: 4000
+      required:
+      - item_type
+      - name
+      - sku
+      - tracking_mode
+    ItemModelOutput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        item_type:
+          type: string
+          format: uuid
+        manufacturer:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        sku:
+          type: string
+          maxLength: 80
+        model_no:
+          type: string
+        tracking_mode:
+          $ref: '#/components/schemas/TrackingModeEnum'
+        description:
+          type: string
+        id:
+          type: string
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        manufacturer_name:
+          type:
+          - string
+          - 'null'
+        item_type_name:
+          type: string
+        category:
+          type: string
+          format: uuid
+        category_name:
+          type: string
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+      required:
+      - archived_at
+      - category
+      - category_name
+      - description
+      - id
+      - item_type
+      - item_type_name
+      - manufacturer
+      - manufacturer_name
+      - model_no
+      - name
+      - sku
+      - tracking_mode
+      - unit
+    ItemModelPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemModelOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    ItemTypeInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          format: uuid
+      required:
+      - category
+      - code
+      - name
+    ItemTypeOutput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          format: uuid
+        id:
+          type: string
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        category_name:
+          type: string
+      required:
+      - archived_at
+      - category
+      - category_name
+      - code
+      - id
+      - name
+    ItemTypePage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemTypeOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    KindEnum:
+      enum:
+      - site
+      - warehouse
+      - room
+      - shelf
+      - bin
+      type: string
+      description: |-
+        * `site` - site
+        * `warehouse` - warehouse
+        * `room` - room
+        * `shelf` - shelf
+        * `bin` - bin
     LiveHealth:
       type: object
       properties:
@@ -917,6 +2199,91 @@ components:
       - live
       type: string
       description: '* `live` - live'
+    LocationInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        can_store:
+          type: boolean
+      required:
+      - code
+      - kind
+      - name
+    LocationOutput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        can_store:
+          type: boolean
+        id:
+          type: string
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        parent_name:
+          type:
+          - string
+          - 'null'
+      required:
+      - archived_at
+      - can_store
+      - code
+      - id
+      - kind
+      - name
+      - parent
+      - parent_name
+    LocationPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
     LoginInput:
       type: object
       properties:
@@ -930,6 +2297,56 @@ components:
       required:
       - password
       - username
+    ManufacturerInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+      required:
+      - name
+    ManufacturerOutput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        id:
+          type: string
+          format: uuid
+        archived_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - archived_at
+      - id
+      - name
+    ManufacturerPage:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManufacturerOutput'
+      required:
+      - count
+      - next
+      - previous
+      - results
     MembershipOutput:
       type: object
       properties:
@@ -1099,6 +2516,20 @@ components:
       - id
       - name
       - slug
+    PatchedCategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
     PatchedEditDepartment:
       type: object
       properties:
@@ -1148,6 +2579,67 @@ components:
           $ref: '#/components/schemas/RoleEnum'
         is_active:
           type: boolean
+    PatchedItemModelInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        item_type:
+          type: string
+          format: uuid
+        manufacturer:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        sku:
+          type: string
+          maxLength: 80
+        model_no:
+          type: string
+          maxLength: 120
+        tracking_mode:
+          $ref: '#/components/schemas/TrackingModeEnum'
+        description:
+          type: string
+          maxLength: 4000
+    PatchedItemTypeInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          format: uuid
+    PatchedLocationInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
+        code:
+          type: string
+          maxLength: 80
+        parent:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        can_store:
+          type: boolean
+    PatchedManufacturerInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 180
     PermissionsEnum:
       enum:
       - organization.read
@@ -1155,6 +2647,8 @@ components:
       - people.write
       - membership.manage
       - audit.read
+      - catalog.read
+      - catalog.write
       type: string
       description: |-
         * `organization.read` - organization.read
@@ -1162,6 +2656,8 @@ components:
         * `people.write` - people.write
         * `membership.manage` - membership.manage
         * `audit.read` - audit.read
+        * `catalog.read` - catalog.read
+        * `catalog.write` - catalog.write
     ReadyHealth:
       type: object
       properties:
@@ -1200,6 +2696,14 @@ components:
       - id
       - is_platform_admin
       - username
+    TrackingModeEnum:
+      enum:
+      - SERIALIZED
+      - QUANTITY
+      type: string
+      description: |-
+        * `SERIALIZED` - SERIALIZED
+        * `QUANTITY` - QUANTITY
     UnavailableHealth:
       type: object
       properties:
@@ -1212,6 +2716,11 @@ components:
       - unavailable
       type: string
       description: '* `unavailable` - unavailable'
+    UnitEnum:
+      enum:
+      - piece
+      type: string
+      description: '* `piece` - piece'
   securitySchemes:
     cookieAuth:
       type: apiKey

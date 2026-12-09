@@ -25,11 +25,14 @@
 | `docker run --rm <digest Alpine> apk add --no-cache nginx=1.30.8-r1` | Код 1. В индексе Alpine доступен `1.30.8-r2`. |
 | `apk add --no-cache nginx=1.30.8-r2 … && nginx -v` в том же образе | Код 0. Установлены все закреплённые версии пакетов. |
 | `py -3.13 scripts/project.py test --group backend` | Код 0. 31 тест на PostgreSQL, из них 11 для M2. Включены 5 проверок изоляции коллекций, гонки, CSRF, аудит и ограничения FK. |
+| `py -3.13 scripts/project.py test --group e2e` | Код 0. 11 сценариев Chromium, из них 3 для M2. |
 | `pnpm typecheck`, `pnpm test`, `pnpm lint` из `frontend` | Код 0. 6 тестов Vitest. |
 | `py -3.13 scripts/project.py contract --write` | Код 0. Сформированы OpenAPI и TypeScript. |
 | `py -3.13 artifacts/verification/m2-upgrade/m1_to_m2.py` | Код 0. Проверка обновления изолированной схемы M1 с шестью синтетическими строками. |
 
 Сбой Nginx в старом прогоне `main` вызван точной фиксацией версии в обновляемом индексе Alpine. Исправление версии входит в M2 и попадёт в `main` вместе с согласованным слиянием. [CI после M1](https://github.com/Clarky321/AIETS/actions/runs/48387732541)
+
+Первый полный прогон выявил 8 исправляемых находок HIGH в glibc и OpenSSL. Для runtime закреплены `2.41-12+deb13u6` и `3.5.10-1~deb13u1` из Debian Security. Политика Trivy сохранена. [Debian glibc](https://security-tracker.debian.org/tracker/source-package/glibc) · [Debian OpenSSL](https://security-tracker.debian.org/tracker/source-package/openssl)
 
 ## Ручная приёмка
 

@@ -6,7 +6,7 @@
 |---|---|
 | M0 | COMPLETED — принят владельцем и слит в main |
 | M1 | COMPLETED — принят владельцем и слит в main |
-| M2 | CI_PENDING — контрольные проверки на опубликованной ревизии |
+| M2 | READY_FOR_REVIEW — локальные проверки и GitHub Actions прошли, требуется приёмка владельца |
 | M3 | NOT_STARTED |
 | M4 | NOT_STARTED |
 | M5 | NOT_STARTED |
@@ -22,4 +22,4 @@ M1 — IN_PROGRESS → CI_PENDING → READY_FOR_REVIEW. Рабочая ветк�
 
 09.12.2026 M1 принят владельцем и слит в main на `691411de4852cdd51dfb649b23dc5f1a73fe7259`. Деревья принятого SHA и коммита слияния совпадают. [PR #2](https://github.com/Clarky321/AIETS/pull/2)
 
-M2 — ветка `feat/m2-catalog-locations`. [План](plans/M2-catalog-locations.md)
+M2 — IN_PROGRESS → CI_PENDING → READY_FOR_REVIEW. Ветка `feat/m2-catalog-locations`. [План](plans/M2-catalog-locations.md) · [Отчёт](reports/M2-catalog-locations.md) · [PR #3 и итоговый SHA](https://github.com/Clarky321/AIETS/pull/3)

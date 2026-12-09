@@ -1,6 +1,6 @@
 # Отчёт M2 — каталог и места хранения
 
-**CI_PENDING.** Проверены backend, frontend и миграция M1 → M2. Полный контрольный прогон и GitHub Actions фиксируются для опубликованной ревизии. [План](../plans/M2-catalog-locations.md) · [ADR 0004](../adr/0004-catalog-locations.md)
+**READY_FOR_REVIEW.** Локальный FULL и GitHub Actions прошли. Точный SHA и контрольный прогон указаны в [PR #3](https://github.com/Clarky321/AIETS/pull/3). [План](../plans/M2-catalog-locations.md) · [ADR 0004](../adr/0004-catalog-locations.md)
 
 ## Реализация
 
@@ -22,6 +22,8 @@
 
 | Команда | Фактический результат |
 |---|---|
+| `py -3.13 scripts/project.py verify --full` | Код 0 и 33 PASS на чистой функциональной ревизии `da9bf49e01fc87b822c0ca48766a39828339cf1f`. Compose, smoke, миграции, API, Chromium, Trivy, Gitleaks, pip-audit и pnpm audit. |
+| GitHub Actions `Verify M0` | Код 0, 33 PASS на той же ревизии. Задание сохраняет имя проверки предыдущих этапов. [Прогон](https://github.com/Clarky321/AIETS/actions/runs/48392182992) |
 | `docker run --rm <digest Alpine> apk add --no-cache nginx=1.30.8-r1` | Код 1. В индексе Alpine доступен `1.30.8-r2`. |
 | `apk add --no-cache nginx=1.30.8-r2 … && nginx -v` в том же образе | Код 0. Установлены все закреплённые версии пакетов. |
 | `py -3.13 scripts/project.py test --group backend` | Код 0. 31 тест на PostgreSQL, из них 11 для M2. Включены 5 проверок изоляции коллекций, гонки, CSRF, аудит и ограничения FK. |
@@ -33,6 +35,10 @@
 Сбой Nginx в старом прогоне `main` вызван точной фиксацией версии в обновляемом индексе Alpine. Исправление версии входит в M2 и попадёт в `main` вместе с согласованным слиянием. [CI после M1](https://github.com/Clarky321/AIETS/actions/runs/48387732541)
 
 Первый полный прогон выявил 8 исправляемых находок HIGH в glibc и OpenSSL. Для runtime закреплены `2.41-12+deb13u6` и `3.5.10-1~deb13u1` из Debian Security. Политика Trivy сохранена. [Debian glibc](https://security-tracker.debian.org/tracker/source-package/glibc) · [Debian OpenSSL](https://security-tracker.debian.org/tracker/source-package/openssl)
+
+## Git
+
+Опубликована ветка `feat/m2-catalog-locations` от `main` на `691411de4852cdd51dfb649b23dc5f1a73fe7259`. История разделяет исправления инфраструктуры, backend, интерфейс, тесты и документацию. На момент проверки у `main` нет branch protection и действующих правил для ветки. Приёмка и слияние выполняются по регламенту доставки. [PR #3](https://github.com/Clarky321/AIETS/pull/3)
 
 ## Ручная приёмка
 

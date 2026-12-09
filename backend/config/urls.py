@@ -16,6 +16,7 @@ urlpatterns = [
     path("api/v1/auth/", include("apps.accounts.urls")),
     path("api/v1/", include("apps.organizations.urls")),
     path("api/v1/organizations/<uuid:org_id>/", include("apps.people.urls")),
+    path("api/v1/organizations/<uuid:org_id>/", include("apps.catalog.urls")),
     path("api/v1/health/live", health.live),
     path("api/v1/health/ready", health.ready),
     path(

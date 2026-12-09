@@ -9,7 +9,7 @@ RUN pnpm typecheck && pnpm build
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 RUN apk add --no-cache \
-    nginx=1.30.8-r1 \
+    nginx=1.30.8-r2 \
     busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 \
     libcrypto3=3.5.10-r0 libssl3=3.5.10-r0
 COPY infra/nginx/nginx.conf /etc/nginx/nginx.conf

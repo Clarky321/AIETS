@@ -17,6 +17,9 @@ class Action(models.TextChoices):
     DEPARTMENT_ARCHIVED = "department.archived", "Department archived"
     EMPLOYEE_CREATED = "employee.created", "Employee created"
     EMPLOYEE_CHANGED = "employee.changed", "Employee changed"
+    CATALOG_CREATED = "catalog.created", "Catalog entry created"
+    CATALOG_CHANGED = "catalog.changed", "Catalog entry changed"
+    CATALOG_ARCHIVED = "catalog.archived", "Catalog entry archived"
 
 
 class AuditEvent(models.Model):

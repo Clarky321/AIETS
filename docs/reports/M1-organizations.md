@@ -1,6 +1,8 @@
 # Отчёт M1 — организации, идентификация и RBAC
 
-**READY_FOR_REVIEW.** Локальный FULL и GitHub Actions прошли. Итоговый SHA и контрольный прогон указаны в [PR #2](https://github.com/Clarky321/AIETS/pull/2). [План](../plans/M1-organizations.md)
+**COMPLETED.** 09.12.2026 владелец принял `32a7be3e38a246c2f4748963d44ad02e18831bf0`. M1 слит в `main` на `691411de4852cdd51dfb649b23dc5f1a73fe7259`. Повторный CI в `main` выявил исчезновение версии Nginx из индекса Alpine. [Прогон после слияния](https://github.com/Clarky321/AIETS/actions/runs/48387732541)
+
+Локальный FULL и GitHub Actions прошли. Итоговый SHA и контрольный прогон указаны в [PR #2](https://github.com/Clarky321/AIETS/pull/2). [План](../plans/M1-organizations.md)
 
 ## Принятие M0
 

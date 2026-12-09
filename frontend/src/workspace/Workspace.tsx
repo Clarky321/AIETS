@@ -5,6 +5,7 @@ import { ApiError, api } from "../api/workspace";
 import type { Access, User } from "../api/workspace";
 import { DepartmentsPanel, EmployeesPanel } from "./People";
 import { AuditPanel, MembersPanel, PlatformPanel } from "./Administration";
+import { CatalogPanel, LocationsPanel } from "./catalog/CatalogPanel";
 import { ActionError, Loading, roles, useAction, useRead } from "./shared";
 
 export function Workspace({
@@ -161,6 +162,8 @@ function OrganizationWorkspace({
   const [tab, setTab] = useState("employees");
   const orgId = access.organization.id;
   const canWrite = access.permissions.includes("people.write");
+  const canReadCatalog = access.permissions.includes("catalog.read");
+  const canWriteCatalog = access.permissions.includes("catalog.write");
   const canManage = access.permissions.includes("membership.manage");
   const canAudit = access.permissions.includes("audit.read");
   return (
@@ -184,6 +187,24 @@ function OrganizationWorkspace({
         >
           Подразделения
         </button>
+        {canReadCatalog && (
+          <>
+            <button
+              type="button"
+              aria-pressed={tab === "locations"}
+              onClick={() => setTab("locations")}
+            >
+              Места хранения
+            </button>
+            <button
+              type="button"
+              aria-pressed={tab === "catalog"}
+              onClick={() => setTab("catalog")}
+            >
+              Каталог
+            </button>
+          </>
+        )}
         {canManage && (
           <button type="button" aria-pressed={tab === "members"} onClick={() => setTab("members")}>
             Участники
@@ -200,6 +221,12 @@ function OrganizationWorkspace({
       )}
       {tab === "departments" && (
         <DepartmentsPanel orgId={orgId} canWrite={canWrite} onAccessLost={onAccessLost} />
+      )}
+      {tab === "locations" && canReadCatalog && (
+        <LocationsPanel orgId={orgId} canWrite={canWriteCatalog} onAccessLost={onAccessLost} />
+      )}
+      {tab === "catalog" && canReadCatalog && (
+        <CatalogPanel orgId={orgId} canWrite={canWriteCatalog} onAccessLost={onAccessLost} />
       )}
       {tab === "members" && canManage && (
         <MembersPanel orgId={orgId} user={user} onAccessLost={onAccessLost} />

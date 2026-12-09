@@ -148,6 +148,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{org_id}/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_categories_list"];
+        put?: never;
+        post: operations["organizations_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/categories/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/categories/{entry_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_categories_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{org_id}/departments": {
         parameters: {
             query?: never;
@@ -226,6 +274,198 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["organizations_employees_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_item_models_list"];
+        put?: never;
+        post: operations["organizations_item_models_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-models/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_item_models_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_item_models_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-models/{entry_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_item_models_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_item_types_list"];
+        put?: never;
+        post: operations["organizations_item_types_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-types/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_item_types_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_item_types_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/item-types/{entry_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_item_types_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_locations_list"];
+        put?: never;
+        post: operations["organizations_locations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/locations/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_locations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_locations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/locations/{entry_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_locations_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/manufacturers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_manufacturers_list"];
+        put?: never;
+        post: operations["organizations_manufacturers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/manufacturers/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_manufacturers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["organizations_manufacturers_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{org_id}/manufacturers/{entry_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizations_manufacturers_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/organizations/{org_id}/memberships": {
@@ -309,9 +549,12 @@ export interface components {
          *     * `department.archived` - Department archived
          *     * `employee.created` - Employee created
          *     * `employee.changed` - Employee changed
+         *     * `catalog.created` - Catalog entry created
+         *     * `catalog.changed` - Catalog entry changed
+         *     * `catalog.archived` - Catalog entry archived
          * @enum {string}
          */
-        ActionEnum: "login.succeeded" | "login.failed" | "logout" | "organization.created" | "organization.archived" | "membership.created" | "membership.changed" | "department.created" | "department.changed" | "department.archived" | "employee.created" | "employee.changed";
+        ActionEnum: "login.succeeded" | "login.failed" | "logout" | "organization.created" | "organization.archived" | "membership.created" | "membership.changed" | "department.created" | "department.changed" | "department.archived" | "employee.created" | "employee.changed" | "catalog.created" | "catalog.changed" | "catalog.archived";
         AuditEventOutput: {
             /** Format: uuid */
             readonly id: string;
@@ -336,6 +579,31 @@ export interface components {
         };
         CSRFToken: {
             csrf_token: string;
+        };
+        CategoryInput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            parent?: string | null;
+        };
+        CategoryOutput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            parent: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            archived_at: string | null;
+            parent_name: string | null;
+        };
+        CategoryPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["CategoryOutput"][];
         };
         DepartmentOutput: {
             /** Format: uuid */
@@ -375,6 +643,80 @@ export interface components {
             previous: string | null;
             results: components["schemas"]["EmployeeOutput"][];
         };
+        ItemModelInput: {
+            name: string;
+            /** Format: uuid */
+            item_type: string;
+            /** Format: uuid */
+            manufacturer?: string | null;
+            sku: string;
+            model_no?: string;
+            tracking_mode: components["schemas"]["TrackingModeEnum"];
+            description?: string;
+        };
+        ItemModelOutput: {
+            name: string;
+            /** Format: uuid */
+            item_type: string;
+            /** Format: uuid */
+            manufacturer: string | null;
+            sku: string;
+            model_no: string;
+            tracking_mode: components["schemas"]["TrackingModeEnum"];
+            description: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            archived_at: string | null;
+            manufacturer_name: string | null;
+            item_type_name: string;
+            /** Format: uuid */
+            category: string;
+            category_name: string;
+            unit: components["schemas"]["UnitEnum"];
+        };
+        ItemModelPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["ItemModelOutput"][];
+        };
+        ItemTypeInput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            category: string;
+        };
+        ItemTypeOutput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            category: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            archived_at: string | null;
+            category_name: string;
+        };
+        ItemTypePage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["ItemTypeOutput"][];
+        };
+        /**
+         * @description * `site` - site
+         *     * `warehouse` - warehouse
+         *     * `room` - room
+         *     * `shelf` - shelf
+         *     * `bin` - bin
+         * @enum {string}
+         */
+        KindEnum: "site" | "warehouse" | "room" | "shelf" | "bin";
         LiveHealth: {
             status: components["schemas"]["LiveHealthStatusEnum"];
         };
@@ -383,9 +725,56 @@ export interface components {
          * @enum {string}
          */
         LiveHealthStatusEnum: "live";
+        LocationInput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            parent?: string | null;
+            kind: components["schemas"]["KindEnum"];
+            can_store?: boolean;
+        };
+        LocationOutput: {
+            name: string;
+            code: string;
+            /** Format: uuid */
+            parent: string | null;
+            kind: components["schemas"]["KindEnum"];
+            can_store: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            archived_at: string | null;
+            parent_name: string | null;
+        };
+        LocationPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["LocationOutput"][];
+        };
         LoginInput: {
             username: string;
             password: string;
+        };
+        ManufacturerInput: {
+            name: string;
+        };
+        ManufacturerOutput: {
+            name: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            archived_at: string | null;
+        };
+        ManufacturerPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["ManufacturerOutput"][];
         };
         MembershipOutput: {
             /** Format: uuid */
@@ -443,6 +832,12 @@ export interface components {
             /** Format: date-time */
             readonly archived_at: string | null;
         };
+        PatchedCategoryInput: {
+            name?: string;
+            code?: string;
+            /** Format: uuid */
+            parent?: string | null;
+        };
         PatchedEditDepartment: {
             code?: string;
             name?: string;
@@ -462,15 +857,45 @@ export interface components {
             role?: components["schemas"]["RoleEnum"];
             is_active?: boolean;
         };
+        PatchedItemModelInput: {
+            name?: string;
+            /** Format: uuid */
+            item_type?: string;
+            /** Format: uuid */
+            manufacturer?: string | null;
+            sku?: string;
+            model_no?: string;
+            tracking_mode?: components["schemas"]["TrackingModeEnum"];
+            description?: string;
+        };
+        PatchedItemTypeInput: {
+            name?: string;
+            code?: string;
+            /** Format: uuid */
+            category?: string;
+        };
+        PatchedLocationInput: {
+            name?: string;
+            code?: string;
+            /** Format: uuid */
+            parent?: string | null;
+            kind?: components["schemas"]["KindEnum"];
+            can_store?: boolean;
+        };
+        PatchedManufacturerInput: {
+            name?: string;
+        };
         /**
          * @description * `organization.read` - organization.read
          *     * `people.read` - people.read
          *     * `people.write` - people.write
          *     * `membership.manage` - membership.manage
          *     * `audit.read` - audit.read
+         *     * `catalog.read` - catalog.read
+         *     * `catalog.write` - catalog.write
          * @enum {string}
          */
-        PermissionsEnum: "organization.read" | "people.read" | "people.write" | "membership.manage" | "audit.read";
+        PermissionsEnum: "organization.read" | "people.read" | "people.write" | "membership.manage" | "audit.read" | "catalog.read" | "catalog.write";
         ReadyHealth: {
             status: components["schemas"]["ReadyHealthStatusEnum"];
         };
@@ -493,6 +918,12 @@ export interface components {
             username: string;
             is_platform_admin: boolean;
         };
+        /**
+         * @description * `SERIALIZED` - SERIALIZED
+         *     * `QUANTITY` - QUANTITY
+         * @enum {string}
+         */
+        TrackingModeEnum: "SERIALIZED" | "QUANTITY";
         UnavailableHealth: {
             status: components["schemas"]["UnavailableHealthStatusEnum"];
         };
@@ -501,6 +932,11 @@ export interface components {
          * @enum {string}
          */
         UnavailableHealthStatusEnum: "unavailable";
+        /**
+         * @description * `piece` - piece
+         * @enum {string}
+         */
+        UnitEnum: "piece";
     };
     responses: never;
     parameters: never;
@@ -698,6 +1134,145 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditEventPage"];
+                };
+            };
+        };
+    };
+    organizations_categories_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `name` - name
+                 *     * `-name` - -name
+                 *     * `code` - code
+                 *     * `-code` - -code
+                 */
+                ordering?: "name" | "-name" | "code" | "-code";
+                page?: number;
+                page_size?: number;
+                parent?: string;
+                roots?: boolean;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `archived` - archived
+                 *     * `all` - all
+                 */
+                state?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryPage"];
+                };
+            };
+        };
+    };
+    organizations_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["CategoryInput"];
+                "multipart/form-data": components["schemas"]["CategoryInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
+                };
+            };
+        };
+    };
+    organizations_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
+                };
+            };
+        };
+    };
+    organizations_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCategoryInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCategoryInput"];
+                "multipart/form-data": components["schemas"]["PatchedCategoryInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
+                };
+            };
+        };
+    };
+    organizations_categories_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
                 };
             };
         };
@@ -937,6 +1512,572 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_models_list: {
+        parameters: {
+            query?: {
+                category?: string;
+                item_type?: string;
+                manufacturer?: string;
+                /**
+                 * @description * `name` - name
+                 *     * `-name` - -name
+                 *     * `sku` - sku
+                 *     * `-sku` - -sku
+                 */
+                ordering?: "name" | "-name" | "sku" | "-sku";
+                page?: number;
+                page_size?: number;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `archived` - archived
+                 *     * `all` - all
+                 */
+                state?: "active" | "archived" | "all";
+                /**
+                 * @description * `SERIALIZED` - SERIALIZED
+                 *     * `QUANTITY` - QUANTITY
+                 */
+                tracking_mode?: "SERIALIZED" | "QUANTITY";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemModelPage"];
+                };
+            };
+        };
+    };
+    organizations_item_models_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemModelInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemModelInput"];
+                "multipart/form-data": components["schemas"]["ItemModelInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemModelOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_models_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemModelOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_models_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemModelInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedItemModelInput"];
+                "multipart/form-data": components["schemas"]["PatchedItemModelInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemModelOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_models_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemModelOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_types_list: {
+        parameters: {
+            query?: {
+                category?: string;
+                /**
+                 * @description * `name` - name
+                 *     * `-name` - -name
+                 *     * `code` - code
+                 *     * `-code` - -code
+                 */
+                ordering?: "name" | "-name" | "code" | "-code";
+                page?: number;
+                page_size?: number;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `archived` - archived
+                 *     * `all` - all
+                 */
+                state?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTypePage"];
+                };
+            };
+        };
+    };
+    organizations_item_types_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemTypeInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemTypeInput"];
+                "multipart/form-data": components["schemas"]["ItemTypeInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTypeOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_types_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTypeOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_types_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemTypeInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedItemTypeInput"];
+                "multipart/form-data": components["schemas"]["PatchedItemTypeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTypeOutput"];
+                };
+            };
+        };
+    };
+    organizations_item_types_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemTypeOutput"];
+                };
+            };
+        };
+    };
+    organizations_locations_list: {
+        parameters: {
+            query?: {
+                can_store?: boolean;
+                /**
+                 * @description * `site` - site
+                 *     * `warehouse` - warehouse
+                 *     * `room` - room
+                 *     * `shelf` - shelf
+                 *     * `bin` - bin
+                 */
+                kind?: "site" | "warehouse" | "room" | "shelf" | "bin";
+                /**
+                 * @description * `name` - name
+                 *     * `-name` - -name
+                 *     * `code` - code
+                 *     * `-code` - -code
+                 */
+                ordering?: "name" | "-name" | "code" | "-code";
+                page?: number;
+                page_size?: number;
+                parent?: string;
+                roots?: boolean;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `archived` - archived
+                 *     * `all` - all
+                 */
+                state?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationPage"];
+                };
+            };
+        };
+    };
+    organizations_locations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LocationInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["LocationInput"];
+                "multipart/form-data": components["schemas"]["LocationInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationOutput"];
+                };
+            };
+        };
+    };
+    organizations_locations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationOutput"];
+                };
+            };
+        };
+    };
+    organizations_locations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLocationInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedLocationInput"];
+                "multipart/form-data": components["schemas"]["PatchedLocationInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationOutput"];
+                };
+            };
+        };
+    };
+    organizations_locations_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationOutput"];
+                };
+            };
+        };
+    };
+    organizations_manufacturers_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `name` - name
+                 *     * `-name` - -name
+                 */
+                ordering?: "name" | "-name";
+                page?: number;
+                page_size?: number;
+                search?: string;
+                /**
+                 * @description * `active` - active
+                 *     * `archived` - archived
+                 *     * `all` - all
+                 */
+                state?: "active" | "archived" | "all";
+            };
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManufacturerPage"];
+                };
+            };
+        };
+    };
+    organizations_manufacturers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManufacturerInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManufacturerInput"];
+                "multipart/form-data": components["schemas"]["ManufacturerInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManufacturerOutput"];
+                };
+            };
+        };
+    };
+    organizations_manufacturers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManufacturerOutput"];
+                };
+            };
+        };
+    };
+    organizations_manufacturers_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedManufacturerInput"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedManufacturerInput"];
+                "multipart/form-data": components["schemas"]["PatchedManufacturerInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManufacturerOutput"];
+                };
+            };
+        };
+    };
+    organizations_manufacturers_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManufacturerOutput"];
                 };
             };
         };

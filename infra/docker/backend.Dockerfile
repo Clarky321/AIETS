@@ -13,7 +13,10 @@ ENV PATH="/app/.venv/bin:$PATH" \
     DJANGO_SETTINGS_MODULE=config.settings.prod
 WORKDIR /app
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends libzstd1=1.5.7+dfsg-1+deb13u1 && \
+    apt-get install -y --no-install-recommends \
+        libc-bin=2.41-12+deb13u6 libc6=2.41-12+deb13u6 \
+        libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \
+        openssl-provider-legacy=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 && \
     rm -rf /var/lib/apt/lists/* && \
     python -m pip uninstall --yes pip && \
     rm -rf /usr/local/lib/python3.13/ensurepip && \
